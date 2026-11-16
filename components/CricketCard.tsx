@@ -44,7 +44,7 @@ export function CricketCard({
       const px = Math.min(Math.max((x / rect.width) * 100, 0), 100);
       const py = Math.min(Math.max((y / rect.height) * 100, 0), 100);
 
-      setGlarePos({ x: px, y: py, opacity: 0.5 });
+      setGlarePos({ x: px, y: py, opacity: 0.45 });
 
       if (enableTilt) {
         const rotateX = -((y - centerY) / centerY) * 10;
@@ -111,7 +111,6 @@ export function CricketCard({
     switch (t) {
       case 'Legend':
       default:
-        // Exact gitfut Icon / White-Gold Plaque Card from user image
         return {
           cardBg: 'linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 40%, #F1EDE4 100%)',
           outerBorder: '#5c4820',
@@ -122,7 +121,6 @@ export function CricketCard({
           dividerColor: 'rgba(90, 72, 30, 0.28)',
           laurelColor: '#937b42',
           cardGlow: 'rgba(218, 185, 110, 0.45)',
-          watermark: 'rgba(90, 72, 30, 0.04)',
         };
       case 'Gold':
         return {
@@ -135,7 +133,6 @@ export function CricketCard({
           dividerColor: 'rgba(93, 73, 30, 0.28)',
           laurelColor: '#998147',
           cardGlow: 'rgba(235, 195, 95, 0.4)',
-          watermark: 'rgba(93, 73, 30, 0.04)',
         };
       case 'Silver':
         return {
@@ -148,7 +145,6 @@ export function CricketCard({
           dividerColor: 'rgba(30, 41, 59, 0.25)',
           laurelColor: '#64748b',
           cardGlow: 'rgba(148, 163, 184, 0.35)',
-          watermark: 'rgba(30, 41, 59, 0.04)',
         };
       case 'Bronze':
         return {
@@ -161,53 +157,51 @@ export function CricketCard({
           dividerColor: 'rgba(74, 37, 16, 0.25)',
           laurelColor: '#8a4e2c',
           cardGlow: 'rgba(184, 115, 75, 0.35)',
-          watermark: 'rgba(74, 37, 16, 0.04)',
         };
     }
   };
 
   const theme = getTierTheme(tier);
 
-  // SVG Silhouette Path for FUT card (Top curved crown, straight sides, gentle curved bottom V-point)
-  // ViewBox: 0 0 540 850
+  // Symmetrical SVG Card Outline (Aspect Ratio: 540 x 810)
   const cardPath = `
-    M 36,92
-    C 45,70 120,52 200,42
-    C 240,36 270,16 270,16
-    C 270,16 300,36 340,42
-    C 420,52 495,70 504,92
-    C 516,118 516,150 516,180
-    L 516,730
-    C 516,750 498,768 478,776
-    L 278,838
-    C 272,840 268,840 262,838
-    L 62,776
-    C 42,768 24,750 24,730
-    L 24,180
-    C 24,150 24,118 36,92
+    M 34,70
+    C 45,54 120,40 195,30
+    C 235,24 270,10 270,10
+    C 270,10 305,24 345,30
+    C 420,40 495,54 506,70
+    C 516,86 516,115 516,150
+    L 516,690
+    C 516,715 498,735 476,745
+    L 278,802
+    C 272,804 268,804 262,802
+    L 64,745
+    C 42,735 24,715 24,690
+    L 24,150
+    C 24,115 24,86 34,70
     Z
   `;
 
-  // Inner inset path for the double border
+  // Inner Pinstripe Path
   const innerPath = `
-    M 42,98
-    C 50,78 122,60 200,50
-    C 240,44 270,26 270,26
-    C 270,26 300,44 340,50
-    C 418,60 490,78 498,98
-    C 508,122 508,150 508,180
-    L 508,725
-    C 508,742 492,758 474,766
-    L 276,828
-    C 272,829 268,829 264,828
-    L 66,766
-    C 48,758 32,742 32,725
-    L 32,180
-    C 32,150 32,122 42,98
+    M 40,76
+    C 50,60 122,46 195,36
+    C 235,30 270,18 270,18
+    C 270,18 305,30 345,36
+    C 418,46 490,60 500,76
+    C 508,92 508,118 508,150
+    L 508,685
+    C 508,708 492,725 472,735
+    L 276,792
+    C 272,793 268,793 264,792
+    L 68,735
+    C 48,725 32,708 32,685
+    L 32,150
+    C 32,118 32,92 40,76
     Z
   `;
 
-  const clipId = `gitfut-clip-${cardId}`;
+  const clipId = `fut-clip-${cardId}`;
 
   return (
     <div
@@ -220,9 +214,9 @@ export function CricketCard({
         ...tiltStyle,
         ['--cqw' as string]: '1cqw',
       }}
-      className={`relative w-full aspect-[540/850] select-none perspective-1000 transition-shadow duration-300 ${className}`}
+      className={`relative w-full aspect-[540/810] select-none perspective-1000 transition-shadow duration-300 ${className}`}
     >
-      {/* SVG ClipPath for internal layers */}
+      {/* SVG ClipPath for the inner card area */}
       <svg width="0" height="0" className="absolute pointer-events-none">
         <defs>
           <clipPath id={clipId}>
@@ -240,10 +234,10 @@ export function CricketCard({
         }}
       />
 
-      {/* THE VECTOR SVG CARD FRAME & CHASSIS (Anti-aliased, exact replica of gitfut card) */}
+      {/* SVG CARD FRAME WITH GOLD BORDERS & LAUREL */}
       <svg
-        viewBox="0 0 540 850"
-        className="w-full h-full drop-shadow-[0_20px_45px_rgba(0,0,0,0.5)]"
+        viewBox="0 0 540 810"
+        className="absolute inset-0 w-full h-full drop-shadow-[0_20px_45px_rgba(0,0,0,0.5)] pointer-events-none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -292,13 +286,13 @@ export function CricketCard({
           opacity="0.8"
         />
 
-        {/* Background Faint Watermark Outline "CRIC" / "GIT" */}
-        <g opacity="0.045" stroke="#5A481E" strokeWidth="6" fill="none">
+        {/* Faint Outline Watermark "CRIC" */}
+        <g opacity="0.04" stroke="#5A481E" strokeWidth="6" fill="none">
           <text
-            x="48"
-            y="420"
+            x="50"
+            y="410"
             fontFamily="var(--font-bebas), sans-serif"
-            fontSize="180"
+            fontSize="175"
             fontWeight="900"
             letterSpacing="6"
           >
@@ -307,34 +301,33 @@ export function CricketCard({
         </g>
 
         {/* Top Center Golden Laurel Crest & 3 Stars */}
-        <g transform="translate(270, 72)" fill={theme.laurelColor} stroke={theme.laurelColor}>
+        <g transform="translate(270, 60)" fill={theme.laurelColor} stroke={theme.laurelColor}>
           {/* 3 Stars */}
-          <polygon points="-18,-24 -16,-19 -11,-19 -15,-16 -13,-11 -18,-14 -23,-11 -21,-16 -25,-19 -20,-19" stroke="none" />
-          <polygon points="0,-27 2.5,-21 8,-21 3.5,-17.5 5.5,-12 0,-15.5 -5.5,-12 -3.5,-17.5 -8,-21 -2.5,-21" stroke="none" />
-          <polygon points="18,-24 20,-19 25,-19 21,-16 23,-11 18,-14 13,-11 15,-16 11,-19 16,-19" stroke="none" />
+          <polygon points="-16,-22 -14,-17 -9,-17 -13,-14 -11,-9 -16,-12 -21,-9 -19,-14 -23,-17 -18,-17" stroke="none" />
+          <polygon points="0,-25 2.5,-19 8,-19 3.5,-15.5 5.5,-10 0,-13.5 -5.5,-10 -3.5,-15.5 -8,-19 -2.5,-19" stroke="none" />
+          <polygon points="16,-22 18,-17 23,-17 19,-14 21,-9 16,-12 11,-9 13,-14 9,-17 14,-17" stroke="none" />
 
-          {/* Cricket Ball in center */}
-          <circle cx="0" cy="0" r="14" fill="none" strokeWidth="2.2" />
-          {/* Seam curves */}
-          <path d="M-9,-9 C-2,0 0,6 9,9" fill="none" strokeWidth="1.8" strokeDasharray="2 1.5" />
-          <path d="M-9,-3 C-2,4 0,9 6,11" fill="none" strokeWidth="1.8" strokeDasharray="2 1.5" />
+          {/* Ball & Seam */}
+          <circle cx="0" cy="0" r="13" fill="none" strokeWidth="2.2" />
+          <path d="M-8,-8 C-2,0 0,6 8,8" fill="none" strokeWidth="1.8" strokeDasharray="2 1.5" />
+          <path d="M-8,-3 C-2,4 0,9 6,11" fill="none" strokeWidth="1.8" strokeDasharray="2 1.5" />
 
           {/* Laurel Leaves left & right */}
           <path
-            d="M-18,-6 C-24,-2 -26,8 -16,14 C-24,10 -26,0 -18,-6 Z
-               M-14,6 C-22,12 -20,20 -10,24 C-18,18 -18,10 -14,6 Z
-               M18,-6 C24,-2 26,8 16,14 C24,10 26,0 18,-6 Z
-               M14,6 C22,12 20,20 10,24 C18,18 18,10 14,6 Z"
+            d="M-16,-5 C-22,-1 -24,8 -14,13 C-22,9 -24,0 -16,-5 Z
+               M-12,6 C-20,11 -18,19 -9,22 C-16,17 -16,9 -12,6 Z
+               M16,-5 C22,-1 24,8 14,13 C22,9 24,0 16,-5 Z
+               M12,6 C20,11 18,19 9,22 C16,17 16,9 12,6 Z"
             stroke="none"
           />
         </g>
       </svg>
 
       {/* ========================================================
-          HTML CONTENT LAYER OVERLAY (Exact 1:1 Layout with cqw)
+          HTML CONTENT LAYER: PROPORTIONAL FLEXBOX (NO VERTICAL DRIFT)
          ======================================================== */}
       <div
-        className="absolute inset-0 [container-type:inline-size] pointer-events-none"
+        className="relative z-10 w-full h-full flex flex-col justify-between pt-[7%] px-[8%] pb-[5%] [container-type:inline-size]"
         style={{ color: theme.textDark }}
       >
         {/* INTERACTIVE SPECULAR FOIL LIGHT (Appears smoothly on hover) */}
@@ -348,50 +341,45 @@ export function CricketCard({
         />
 
         {/* ======================================================
-            UPPER SECTION: LEFT PILLAR + RIGHT CUTOUT AVATAR
+            1. TOP SECTION (50% of card height):
+               Left: Rating, Position, Flag, Language
+               Right: Cutout Avatar with smooth oval fade
            ====================================================== */}
-        <div className="absolute top-[10cqw] left-[6cqw] right-[6cqw] h-[45cqw] flex justify-between items-start">
+        <div className="flex-1 flex justify-between items-center w-full min-h-0 pt-2">
           
-          {/* LEFT PILLAR STACK:
-              1. Rating (93)
-              2. Position (RW / BAT / ALL)
-              3. Horizontal Line
-              4. Country Flag (India / US / etc.)
-              5. Horizontal Line
-              6. Language Box (JS / TS / PY)
-          */}
-          <div className="flex flex-col items-center w-[16cqw] pt-[1.5cqw]">
+          {/* LEFT PILLAR STACK */}
+          <div className="flex flex-col items-center justify-center w-[24%] shrink-0">
             
-            {/* 1. Rating Number (e.g. 93, 96) */}
+            {/* Rating Number */}
             <span
-              className="font-display font-extrabold leading-[0.82] tracking-tighter text-center"
+              className="font-display font-extrabold leading-[0.8] tracking-tighter text-center"
               style={{
-                fontSize: '18cqw',
+                fontSize: '13cqw',
                 color: theme.textGold,
               }}
             >
               {stats.ovr}
             </span>
 
-            {/* 2. Position Code (e.g. RW, ALL, BAT, BWL, WK, CAP) */}
+            {/* Position Code */}
             <span
-              className="font-display font-bold uppercase tracking-wider text-center mt-[0.8cqw] leading-none"
+              className="font-display font-bold uppercase tracking-wider text-center mt-1 leading-none"
               style={{
-                fontSize: '8.4cqw',
+                fontSize: '5.8cqw',
                 color: theme.textGold,
               }}
             >
               {position}
             </span>
 
-            {/* 3. Horizontal Separator Line below Position */}
+            {/* Divider Line 1 */}
             <div
-              className="w-[11.5cqw] h-[0.25cqw] my-[1.6cqw] rounded-full"
+              className="w-[9cqw] h-[1.5px] my-1.5 rounded-full"
               style={{ backgroundColor: theme.dividerColor }}
             />
 
-            {/* 4. Country Flag (Crisp rectangle with thin border) */}
-            <div className="w-[12.5cqw] h-[8cqw] rounded-[0.4cqw] overflow-hidden shadow-xs border border-black/20 bg-white flex items-center justify-center">
+            {/* Country Flag */}
+            <div className="w-[10cqw] h-[6.5cqw] rounded-[2px] overflow-hidden shadow-xs border border-black/20 bg-white flex items-center justify-center shrink-0">
               <img
                 src={flagUrl}
                 alt={countryCode || 'Flag'}
@@ -399,19 +387,19 @@ export function CricketCard({
               />
             </div>
 
-            {/* 5. Horizontal Separator Line below Flag */}
+            {/* Divider Line 2 */}
             <div
-              className="w-[11.5cqw] h-[0.25cqw] my-[1.6cqw] rounded-full"
+              className="w-[9cqw] h-[1.5px] my-1.5 rounded-full"
               style={{ backgroundColor: theme.dividerColor }}
             />
 
-            {/* 6. Language Box (Yellow JS, Blue TS, etc.) */}
+            {/* Language Box */}
             <div
-              className="w-[10.5cqw] h-[10.5cqw] rounded-[1cqw] flex items-center justify-center shadow-xs border border-black/15 font-mono-code font-black text-center"
+              className="w-[8.5cqw] h-[8.5cqw] rounded-[3px] flex items-center justify-center shadow-xs border border-black/15 font-mono-code font-black text-center shrink-0"
               style={{
                 backgroundColor: langDetails.bg,
                 color: langDetails.text,
-                fontSize: langDetails.code.length > 2 ? '3.4cqw' : '4.6cqw',
+                fontSize: langDetails.code.length > 2 ? '2.8cqw' : '3.8cqw',
                 lineHeight: 1,
               }}
             >
@@ -421,15 +409,14 @@ export function CricketCard({
           </div>
 
           {/* RIGHT PLAYER AVATAR CUTOUT */}
-          <div className="relative w-[48cqw] h-[45cqw] mr-[1cqw] flex items-center justify-center">
-            {/* Avatar Mask: Soft bottom fade */}
+          <div className="relative w-[70%] h-full flex items-center justify-center overflow-hidden">
             <div
-              className="relative w-full h-full overflow-hidden"
+              className="relative w-[92%] h-[92%]"
               style={{
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 80% 88% at 50% 48%, black 70%, transparent 100%)',
+                  'radial-gradient(ellipse 72% 82% at 50% 46%, black 65%, transparent 96%)',
                 maskImage:
-                  'radial-gradient(ellipse 80% 88% at 50% 48%, black 70%, transparent 100%)',
+                  'radial-gradient(ellipse 72% 82% at 50% 46%, black 65%, transparent 96%)',
               }}
             >
               <Image
@@ -438,7 +425,7 @@ export function CricketCard({
                 fill
                 sizes="(max-width: 768px) 320px, 460px"
                 priority
-                className="object-cover object-center filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.22)]"
+                className="object-cover object-center filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.2)]"
               />
             </div>
           </div>
@@ -446,14 +433,13 @@ export function CricketCard({
         </div>
 
         {/* ======================================================
-            MIDDLE SECTION: PLAYER NAME & DIVIDER LINE
+            2. MIDDLE SECTION: PLAYER NAME & HORIZONTAL LINE
            ====================================================== */}
-        <div className="absolute top-[55cqw] inset-x-[6cqw] flex flex-col items-center">
-          {/* Player Name in bold condensed uppercase */}
+        <div className="w-full py-1.5 flex flex-col items-center justify-center shrink-0">
           <h2
-            className="font-display font-black tracking-widest uppercase text-center w-full truncate leading-none px-[2cqw]"
+            className="font-display font-black tracking-widest uppercase text-center w-full truncate leading-none px-2"
             style={{
-              fontSize: user.login.length > 12 ? '8.8cqw' : '11.4cqw',
+              fontSize: user.login.length > 14 ? '6.8cqw' : '8.6cqw',
               color: theme.textDark,
               letterSpacing: '0.04em',
             }}
@@ -462,122 +448,81 @@ export function CricketCard({
             {(user.name || user.login).toUpperCase()}
           </h2>
 
-          {/* Thin Horizontal Divider Line spanning across stats */}
+          {/* Horizontal Divider Line */}
           <div
-            className="w-[78cqw] h-[0.25cqw] mt-[2cqw] rounded-full"
+            className="w-[80%] h-[1.5px] mt-2 rounded-full"
             style={{ backgroundColor: theme.dividerColor }}
           />
         </div>
 
         {/* ======================================================
-            LOWER SECTION: THE 6 STATS SCORECARD
+            3. LOWER SECTION (32% of card height):
+               The 6 Stats Scorecard filling the lower area!
            ====================================================== */}
-        <div className="absolute top-[65cqw] inset-x-[8cqw] h-[19cqw]">
+        <div className="relative w-full h-[28%] flex items-center justify-center py-1">
           {/* Vertical Divider Line between Left & Right Columns */}
           <div
-            className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[0.25cqw] rounded-full"
+            className="absolute inset-y-1 left-1/2 -translate-x-1/2 w-[1.5px] rounded-full"
             style={{ backgroundColor: theme.dividerColor }}
           />
 
           <div className="w-full h-full grid grid-cols-2">
             
-            {/* Left Column: BAT, BWL, FLD (or PAC, SHO, PAS) */}
-            <div className="flex flex-col justify-between pr-[4cqw] pl-[2cqw]">
-              {/* Row 1 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+            {/* Left Column: BAT, BWL, FLD */}
+            <div className="flex flex-col justify-around pr-[6cqw] pl-[3cqw]">
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.bat}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   BAT
                 </span>
               </div>
 
-              {/* Row 2 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.bwl}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   BWL
                 </span>
               </div>
 
-              {/* Row 3 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.fld}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   FLD
                 </span>
               </div>
             </div>
 
-            {/* Right Column: FIT, SPD, EXP (or DRI, DEF, PHY) */}
-            <div className="flex flex-col justify-between pl-[5cqw] pr-[1cqw]">
-              {/* Row 1 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+            {/* Right Column: FIT, SPD, EXP */}
+            <div className="flex flex-col justify-around pl-[7cqw] pr-[2cqw]">
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.fit}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   FIT
                 </span>
               </div>
 
-              {/* Row 2 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.spd}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   SPD
                 </span>
               </div>
 
-              {/* Row 3 */}
-              <div className="flex items-baseline justify-start gap-[2cqw]">
-                <span
-                  className="font-display font-black leading-none text-left"
-                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
-                >
+              <div className="flex items-baseline justify-start gap-2">
+                <span className="font-display font-black text-[6.2cqw] leading-none" style={{ color: theme.textDark }}>
                   {stats.exp}
                 </span>
-                <span
-                  className="font-display font-bold tracking-wider leading-none text-left"
-                  style={{ fontSize: '7.2cqw', color: theme.textGold }}
-                >
+                <span className="font-display font-bold tracking-wider text-[5.2cqw] leading-none" style={{ color: theme.textGold }}>
                   EXP
                 </span>
               </div>
@@ -587,14 +532,12 @@ export function CricketCard({
         </div>
 
         {/* ======================================================
-            BOTTOM EMBLEM: MINI GOLDEN LAUREL / CRICKET EMBLEM
+            4. BOTTOM APEX EMBLEM
            ====================================================== */}
-        <div className="absolute bottom-[2.5cqw] inset-x-0 flex items-center justify-center gap-[2cqw] opacity-70">
-          <div className="w-[8cqw] h-[0.25cqw] rounded-full" style={{ backgroundColor: theme.dividerColor }} />
-          <div className="flex items-center gap-[0.8cqw] text-[3.6cqw]" style={{ color: theme.laurelColor }}>
-            <span>🏏</span>
-          </div>
-          <div className="w-[8cqw] h-[0.25cqw] rounded-full" style={{ backgroundColor: theme.dividerColor }} />
+        <div className="w-full flex items-center justify-center gap-2 opacity-75 pb-1 shrink-0">
+          <div className="w-8 h-[1px] rounded-full" style={{ backgroundColor: theme.dividerColor }} />
+          <span className="text-[3.2cqw]">🏏</span>
+          <div className="w-8 h-[1px] rounded-full" style={{ backgroundColor: theme.dividerColor }} />
         </div>
 
       </div>
