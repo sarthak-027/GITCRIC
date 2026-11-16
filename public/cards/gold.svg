@@ -1,0 +1,31 @@
+<svg width="540" height="820" viewBox="0 0 540 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0bd" />
+      <stop offset="25%" stop-color="#f5d076" />
+      <stop offset="65%" stop-color="#c9952c" />
+      <stop offset="100%" stop-color="#73500d" />
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc" />
+      <stop offset="50%" stop-color="#e0b045" />
+      <stop offset="100%" stop-color="#8a6113" />
+    </linearGradient>
+    <radialGradient id="goldShine" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.35)" />
+      <stop offset="70%" stop-color="rgba(218,165,32,0.1)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0.2)" />
+    </radialGradient>
+    <linearGradient id="innerPlateGold" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fef3cd" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#d9a838" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <path d="M40 8 H500 C518 8 532 22 532 40 V660 C532 720 480 770 270 812 C60 770 8 720 8 660 V40 C8 22 22 8 40 8 Z" fill="url(#goldBg)" stroke="url(#goldBorder)" stroke-width="6" />
+  <path d="M48 24 H492 C506 24 516 34 516 48 V650 C516 704 468 750 270 792 C72 750 24 704 24 650 V48 C24 34 34 24 48 24 Z" fill="url(#innerPlateGold)" stroke="rgba(255,255,255,0.5)" stroke-width="2" />
+  <path d="M270 30 L490 250 M270 30 L50 250 M270 30 L510 490 M270 30 L30 490" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M48 24 H492 C506 24 516 34 516 48 V650 C516 704 468 750 270 792 C72 750 24 704 24 650 V48 C24 34 34 24 48 24 Z" fill="url(#goldShine)" />
+  <circle cx="48" cy="48" r="5" fill="#fff" />
+  <circle cx="492" cy="48" r="5" fill="#fff" />
+</svg>

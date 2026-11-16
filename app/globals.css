@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #02001e;
+  --color-bg-deep: #010409;
+  --color-surface: #161b22;
+  --color-panel: #0d1117;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-brand: #39d353;
+  --color-brand-mid: #26a641;
+  --color-brand-hi: #4ae168;
+  --color-gold: #d4af37;
+  --color-ink: #e6edf3;
+  --color-ink-dim: #9198a1;
+  --color-ink-soft: #b1bac4;
+  --color-ink-mute: #656d76;
+  --color-ink-faint: #484f58;
+
+  --font-bebas: 'Bebas Neue', Impact, sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-oswald: 'Oswald', 'Saira Condensed', Impact, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom fonts */
+.font-display {
+  font-family: var(--font-bebas);
+}
+
+.font-card {
+  font-family: var(--font-oswald);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Walkout entrance */
+@keyframes card-walkout {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-walkout {
+  animation: card-walkout 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Shimmer animation on player name */
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.6) 20%,
+    #39d353 50%,
+    rgba(255, 255, 255, 0.6) 80%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: text-shimmer 5s ease-in-out infinite;
+}
+
+/* Mascot float */
+@keyframes mascot-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+.animate-float {
+  animation: mascot-float 4.5s ease-in-out infinite;
+}
+
+/* Dot pulse */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(57, 211, 83, 0.7);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(57, 211, 83, 0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+/* Contribution grid cell pulse */
+@keyframes cell-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-grid-cell {
+  animation: cell-pulse 3s infinite ease-in-out;
+}
+
+/* Spinning cricket ball */
+@keyframes spin-ball {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-ball 3s linear infinite;
+}
+
+/* Card 3D container */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(22, 27, 34, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}

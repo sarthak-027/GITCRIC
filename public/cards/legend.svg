@@ -1,0 +1,42 @@
+<svg width="540" height="820" viewBox="0 0 540 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="legBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5cc" />
+      <stop offset="18%" stop-color="#f5d47a" />
+      <stop offset="50%" stop-color="#d4a331" />
+      <stop offset="82%" stop-color="#9e7016" />
+      <stop offset="100%" stop-color="#5a3d07" />
+    </linearGradient>
+    <linearGradient id="legBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#ffe699" />
+      <stop offset="70%" stop-color="#c9952c" />
+      <stop offset="100%" stop-color="#ffe8a3" />
+    </linearGradient>
+    <radialGradient id="legShine" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.4)" />
+      <stop offset="50%" stop-color="rgba(255,215,0,0.1)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0.25)" />
+    </radialGradient>
+    <linearGradient id="innerPlate" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fdf4d1" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#deb44d" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  {/* Outer Card Shield */}
+  <path d="M40 8 H500 C518 8 532 22 532 40 V660 C532 720 480 770 270 812 C60 770 8 720 8 660 V40 C8 22 22 8 40 8 Z" fill="url(#legBg)" stroke="url(#legBorder)" stroke-width="6" />
+
+  {/* Inner bevel frame */}
+  <path d="M48 24 H492 C506 24 516 34 516 48 V650 C516 704 468 750 270 792 C72 750 24 704 24 650 V48 C24 34 34 24 48 24 Z" fill="url(#innerPlate)" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+
+  {/* Radiant Texture / Chevron seams */}
+  <path d="M270 30 L490 250 M270 30 L50 250 M270 30 L510 490 M270 30 L30 490" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="6 4" />
+  
+  {/* Shimmer overlay */}
+  <path d="M48 24 H492 C506 24 516 34 516 48 V650 C516 704 468 750 270 792 C72 750 24 704 24 650 V48 C24 34 34 24 48 24 Z" fill="url(#legShine)" />
+
+  {/* Corner ornaments */}
+  <circle cx="48" cy="48" r="5" fill="#ffffff" />
+  <circle cx="492" cy="48" r="5" fill="#ffffff" />
+</svg>
