@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -64,7 +63,10 @@ export default function NotFound() {
           href="/"
           className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#39d353] to-[#26a641] hover:from-[#4ae168] hover:to-[#2ec04e] text-black font-display text-lg tracking-wider transition-all shadow-[0_0_20px_rgba(57,211,83,0.35)] cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
+          <svg className="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
           <span>TRY ANOTHER USERNAME</span>
         </Link>
       </div>

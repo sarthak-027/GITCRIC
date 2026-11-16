@@ -9,7 +9,34 @@ import { StatsPanel } from '@/components/StatsPanel';
 import { CareerStats } from '@/components/CareerStats';
 import { ShareButtons } from '@/components/ShareButtons';
 import { StarButton } from '@/components/StarButton';
-import { ArrowLeft, ExternalLink, Sparkles } from 'lucide-react';
+
+// Inline vector icons to avoid Next.js RSC vendor-chunk ENOENT issues
+function IconArrowLeft({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  );
+}
+
+function IconExternalLink({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
+    </svg>
+  );
+}
+
+function IconSparkles({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+    </svg>
+  );
+}
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -73,7 +100,7 @@ export default async function PlayerPage({ params }: Props) {
           href="/"
           className="flex items-center gap-2 font-display text-lg tracking-wider text-[#9198a1] hover:text-[#39d353] transition-colors cursor-pointer group"
         >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          <IconArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span>GET PICKED</span>
         </Link>
 
@@ -133,7 +160,7 @@ export default async function PlayerPage({ params }: Props) {
 
           {/* Archetype Badge */}
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-mono-code text-[#e6edf3]">
-            <Sparkles className="w-3.5 h-3.5 text-[#e3b341]" />
+            <IconSparkles className="w-3.5 h-3.5 text-[#e3b341]" />
             <span>{archetype.name}</span>
           </div>
         </div>
@@ -154,7 +181,7 @@ export default async function PlayerPage({ params }: Props) {
           className="inline-flex items-center gap-1.5 mt-2 text-sm font-mono-code text-[#8b949e] hover:text-[#58a6ff] transition-colors"
         >
           <span>@{user.login}</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <IconExternalLink className="w-3.5 h-3.5" />
         </a>
 
         {/* Scouting Report One-Liner */}

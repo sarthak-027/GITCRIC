@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ProfileCardData } from '@/lib/types';
-import { Star, GitFork, ExternalLink } from 'lucide-react';
+import { Star, GitFork, ExternalLink } from '@/components/Icons';
 
 interface CareerStatsProps {
   cardData: ProfileCardData;

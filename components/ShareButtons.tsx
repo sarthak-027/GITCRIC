@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { toPng } from 'html-to-image';
-import { Copy, Check, Download, Twitter, Share2, Loader2 } from 'lucide-react';
+import { Copy, Check, Download, Twitter, Loader2 } from '@/components/Icons';
 import { ProfileCardData } from '@/lib/types';
 
 interface ShareButtonsProps {
@@ -50,12 +49,15 @@ export function ShareButtons({
 
     try {
       setIsDownloading(true);
-      // Let any hover effects reset
-      await new Promise((r) => setTimeout(r, 100));
+      // Let hover transforms settle
+      await new Promise((r) => setTimeout(r, 120));
+
+      // Dynamically import html-to-image on client side
+      const { toPng } = await import('html-to-image');
 
       const dataUrl = await toPng(node, {
         cacheBust: true,
-        pixelRatio: 2.5, // High resolution for crisp cards
+        pixelRatio: 2,
         quality: 0.95,
       });
 

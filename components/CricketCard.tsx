@@ -4,14 +4,11 @@ import React, { useRef, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ProfileCardData, Tier } from '@/lib/types';
 
-export type CardShape = 'shield' | 'slab' | 'crest';
-
 interface CricketCardProps {
   cardData: ProfileCardData;
   enableTilt?: boolean;
   className?: string;
   cardId?: string;
-  shape?: CardShape;
 }
 
 export function CricketCard({
@@ -19,7 +16,6 @@ export function CricketCard({
   enableTilt = false,
   className = '',
   cardId = 'cricket-card',
-  shape = 'shield',
 }: CricketCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
@@ -31,9 +27,7 @@ export function CricketCard({
     stats,
     tier,
     position,
-    topLanguage,
     countryCode,
-    archetype,
   } = cardData;
 
   const handleMouseMove = useCallback(
@@ -49,14 +43,14 @@ export function CricketCard({
       const px = Math.min(Math.max((x / rect.width) * 100, 0), 100);
       const py = Math.min(Math.max((y / rect.height) * 100, 0), 100);
 
-      setGlarePos({ x: px, y: py, opacity: 0.85 });
+      setGlarePos({ x: px, y: py, opacity: 0.65 });
 
       if (enableTilt) {
-        const rotateX = -((y - centerY) / centerY) * 13;
-        const rotateY = ((x - centerX) / centerX) * 13;
+        const rotateX = -((y - centerY) / centerY) * 12;
+        const rotateY = ((x - centerX) / centerX) * 12;
 
         setTiltStyle({
-          transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`,
+          transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`,
           transition: 'transform 0.08s ease-out',
         });
       }
@@ -66,7 +60,7 @@ export function CricketCard({
 
   const handleMouseEnter = () => {
     setIsHovered(true);
-    setGlarePos((prev) => ({ ...prev, opacity: 0.7 }));
+    setGlarePos((prev) => ({ ...prev, opacity: 0.5 }));
   };
 
   const handleMouseLeave = () => {
@@ -80,125 +74,81 @@ export function CricketCard({
     }
   };
 
-  // Convert 2-letter country code to flag emoji
-  const getFlagEmoji = (code: string) => {
-    if (!code || code.length !== 2) return '🏏';
-    const codePoints = code
-      .toUpperCase()
-      .split('')
-      .map((char) => 127397 + char.charCodeAt(0));
-    return String.fromCodePoint(...codePoints);
-  };
-
-  // Theme styling based on tier
+  // Tier color themes (Gold matches the exact physical photo, other tiers follow the same palette system)
   const getTierTheme = (t: Tier) => {
     switch (t) {
       case 'Legend':
         return {
-          chassisBorder: 'linear-gradient(135deg, #fff7d6 0%, #ffd700 25%, #d4a331 50%, #9e7016 75%, #ffe699 100%)',
-          innerBorder: 'rgba(255, 230, 153, 0.45)',
-          innerBg: 'linear-gradient(180deg, #18140a 0%, #100d06 40%, #080602 100%)',
-          plateBg: 'linear-gradient(180deg, rgba(35, 28, 12, 0.85) 0%, rgba(18, 14, 5, 0.95) 100%)',
-          cardGlow: 'rgba(255, 215, 0, 0.45)',
-          textGold: '#ffd700',
-          textMuted: '#deb853',
-          badgeBg: 'rgba(255, 215, 0, 0.15)',
-          badgeBorder: 'rgba(255, 215, 0, 0.5)',
-          badgeText: '#fff1a8',
-          crown: '👑',
+          baseBg: '#e6b830',
+          baseGradient: 'linear-gradient(165deg, #f7d24d 0%, #e0ab26 40%, #b88514 100%)',
+          slashDark: '#946608',
+          slashLight: '#ffe680',
+          slashAccent: '#fff1a8',
+          nameplateBg: 'linear-gradient(180deg, #ffe98a 0%, #fcd64e 100%)',
+          textDark: '#120f04',
+          textMuted: '#40330d',
+          dividerColor: 'rgba(18, 15, 4, 0.28)',
+          crestFill: '#fff7cc',
+          crestBorder: '#946608',
+          cardGlow: 'rgba(230, 184, 48, 0.5)',
         };
       case 'Gold':
+      default:
         return {
-          chassisBorder: 'linear-gradient(135deg, #fff4cc 0%, #f5d076 30%, #c9952c 60%, #8c6414 85%, #ffd77a 100%)',
-          innerBorder: 'rgba(245, 208, 118, 0.4)',
-          innerBg: 'linear-gradient(180deg, #181308 0%, #120e04 40%, #0a0701 100%)',
-          plateBg: 'linear-gradient(180deg, rgba(38, 30, 12, 0.85) 0%, rgba(20, 15, 5, 0.95) 100%)',
-          cardGlow: 'rgba(245, 208, 118, 0.4)',
-          textGold: '#fce28b',
-          textMuted: '#cfab4a',
-          badgeBg: 'rgba(245, 208, 118, 0.15)',
-          badgeBorder: 'rgba(245, 208, 118, 0.45)',
-          badgeText: '#fff2b8',
-          crown: '★',
+          baseBg: '#eed256',
+          baseGradient: 'linear-gradient(165deg, #f9df68 0%, #e8c442 45%, #c79e27 100%)',
+          slashDark: '#ab811a',
+          slashLight: '#ffec85',
+          slashAccent: '#fff6b0',
+          nameplateBg: 'linear-gradient(180deg, #ffea87 0%, #fad44a 100%)',
+          textDark: '#1a1813',
+          textMuted: '#4a4128',
+          dividerColor: 'rgba(26, 24, 19, 0.25)',
+          crestFill: '#fff9d6',
+          crestBorder: '#a87f18',
+          cardGlow: 'rgba(245, 208, 70, 0.45)',
         };
       case 'Silver':
         return {
-          chassisBorder: 'linear-gradient(135deg, #ffffff 0%, #e2e8f0 30%, #94a3b8 60%, #64748b 85%, #ffffff 100%)',
-          innerBorder: 'rgba(226, 232, 240, 0.4)',
-          innerBg: 'linear-gradient(180deg, #10141a 0%, #0d1015 40%, #080a0e 100%)',
-          plateBg: 'linear-gradient(180deg, rgba(30, 36, 45, 0.85) 0%, rgba(15, 18, 24, 0.95) 100%)',
-          cardGlow: 'rgba(180, 200, 225, 0.4)',
-          textGold: '#f1f5f9',
-          textMuted: '#94a3b8',
-          badgeBg: 'rgba(226, 232, 240, 0.15)',
-          badgeBorder: 'rgba(226, 232, 240, 0.45)',
-          badgeText: '#ffffff',
-          crown: '⚔️',
+          baseBg: '#d2d9e3',
+          baseGradient: 'linear-gradient(165deg, #f1f5f9 0%, #cbd5e1 45%, #94a3b8 100%)',
+          slashDark: '#64748b',
+          slashLight: '#ffffff',
+          slashAccent: '#f8fafc',
+          nameplateBg: 'linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%)',
+          textDark: '#0f172a',
+          textMuted: '#334155',
+          dividerColor: 'rgba(15, 23, 42, 0.25)',
+          crestFill: '#ffffff',
+          crestBorder: '#64748b',
+          cardGlow: 'rgba(203, 213, 225, 0.45)',
         };
       case 'Bronze':
-      default:
         return {
-          chassisBorder: 'linear-gradient(135deg, #f5d5be 0%, #c8956c 30%, #8b6137 60%, #5e3b1c 85%, #f5ceb0 100%)',
-          innerBorder: 'rgba(200, 149, 108, 0.4)',
-          innerBg: 'linear-gradient(180deg, #1a110a 0%, #130c06 40%, #0a0603 100%)',
-          plateBg: 'linear-gradient(180deg, rgba(42, 26, 16, 0.85) 0%, rgba(22, 13, 7, 0.95) 100%)',
-          cardGlow: 'rgba(200, 149, 108, 0.35)',
-          textGold: '#f0bfa0',
-          textMuted: '#b8835f',
-          badgeBg: 'rgba(200, 149, 108, 0.15)',
-          badgeBorder: 'rgba(200, 149, 108, 0.45)',
-          badgeText: '#fce7d9',
-          crown: '🛡️',
+          baseBg: '#c8956c',
+          baseGradient: 'linear-gradient(165deg, #e3ae85 0%, #c48b5e 45%, #9e6438 100%)',
+          slashDark: '#78441e',
+          slashLight: '#fcd3b2',
+          slashAccent: '#ffedd5',
+          nameplateBg: 'linear-gradient(180deg, #fde4ce 0%, #eab48b 100%)',
+          textDark: '#261205',
+          textMuted: '#5c3114',
+          dividerColor: 'rgba(38, 18, 5, 0.25)',
+          crestFill: '#fff1e6',
+          crestBorder: '#78441e',
+          cardGlow: 'rgba(200, 149, 108, 0.45)',
         };
     }
   };
 
   const theme = getTierTheme(tier);
 
-  // Position accent colors
-  const getPositionAccent = () => {
-    switch (position) {
-      case 'CAP':
-        return { color: '#ffd700', bg: 'rgba(255, 215, 0, 0.2)', border: '#ffd700' };
-      case 'ALL':
-        return { color: '#39d353', bg: 'rgba(57, 211, 83, 0.18)', border: '#39d353' };
-      case 'BAT':
-        return { color: '#ff7b72', bg: 'rgba(255, 123, 114, 0.18)', border: '#ff7b72' };
-      case 'BWL':
-        return { color: '#79c0ff', bg: 'rgba(121, 192, 255, 0.18)', border: '#79c0ff' };
-      case 'WK':
-      default:
-        return { color: '#d2a8ff', bg: 'rgba(210, 168, 255, 0.18)', border: '#d2a8ff' };
-    }
-  };
+  // Normalized country code for FlagCDN
+  const flagUrl = countryCode && countryCode.length === 2
+    ? `https://flagcdn.com/w80/${countryCode.toLowerCase()}.png`
+    : 'https://flagcdn.com/w80/in.png';
 
-  const posAccent = getPositionAccent();
-
-  // Shape clip styles
-  const getShapeStyle = () => {
-    switch (shape) {
-      case 'slab':
-        return {
-          clipPath: undefined,
-          borderRadius: '5.2cqw',
-        };
-      case 'crest':
-        return {
-          clipPath:
-            'polygon(10% 0%, 90% 0%, 100% 6.5%, 100% 87%, 86% 95.5%, 50% 100%, 14% 95.5%, 0% 87%, 0% 6.5%)',
-          borderRadius: undefined,
-        };
-      case 'shield':
-      default:
-        // Smooth curved trading card shield (inspired by gitfut and EA FC)
-        return {
-          clipPath: `url(#shield-clip-${cardId})`,
-          borderRadius: undefined,
-        };
-    }
-  };
-
-  const shapeStyle = getShapeStyle();
+  const clipId = `fut-clip-${cardId}`;
 
   return (
     <div
@@ -211,441 +161,367 @@ export function CricketCard({
         ...tiltStyle,
         ['--cqw' as string]: '1cqw',
       }}
-      className={`relative w-full aspect-[540/820] select-none perspective-1000 transition-shadow duration-300 ${className}`}
+      className={`relative w-full aspect-[540/840] select-none perspective-1000 transition-shadow duration-300 ${className}`}
     >
-      {/* SVG ClipPath Definition for Smooth Curved Shield */}
+      {/* SVG ClipPath Definition matching the exact physical FUT shape from the photo */}
       <svg width="0" height="0" className="absolute pointer-events-none">
         <defs>
-          <clipPath id={`shield-clip-${cardId}`} clipPathUnits="objectBoundingBox">
-            {/* Smooth bezier curves: rounded top shoulders + elegant swooping bottom shield apex */}
-            <path d="M 0.08,0 L 0.92,0 C 0.965,0 1.0,0.024 1.0,0.055 L 1.0,0.76 C 1.0,0.875 0.74,0.962 0.50,1.0 C 0.26,0.962 0.0,0.875 0.0,0.76 L 0.0,0.055 C 0.0,0.024 0.035,0 0.08,0 Z" />
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            {/* 
+              Top: Scooped wings on corners, curving down then arching up into center dome peak.
+              Sides: Vertical.
+              Bottom: Smooth V-taper chevron down to shield apex tip.
+            */}
+            <path d="M 0, 0.12 C 0.08, 0.138 0.18, 0.142 0.28, 0.10 C 0.38, 0.05 0.44, 0.02 0.50, 0.02 C 0.56, 0.02 0.62, 0.05 0.72, 0.10 C 0.82, 0.142 0.92, 0.138 1.0, 0.12 L 1.0, 0.82 C 1.0, 0.895 0.72, 0.965 0.50, 1.0 C 0.28, 0.965 0.0, 0.895 0.0, 0.82 Z" />
           </clipPath>
         </defs>
       </svg>
 
-      {/* Atmospheric Ambient Aura Glow */}
+      {/* Atmospheric Ambient Glow */}
       <div
         className="absolute -inset-4 blur-2xl pointer-events-none transition-opacity duration-500"
         style={{
           background: `radial-gradient(circle, ${theme.cardGlow} 0%, transparent 72%)`,
-          opacity: isHovered ? 1 : 0.65,
+          opacity: isHovered ? 1 : 0.6,
         }}
       />
 
-      {/* OUTER METALLIC CHASSIS */}
+      {/* CARD BODY WITH THE EXACT FUT SILHOUETTE */}
       <div
-        className="relative w-full h-full p-[0.9cqw] shadow-2xl [container-type:inline-size]"
+        className="relative w-full h-full overflow-hidden shadow-2xl [container-type:inline-size]"
         style={{
-          ...shapeStyle,
-          background: theme.chassisBorder,
+          clipPath: `url(#${clipId})`,
+          background: theme.baseGradient,
         }}
       >
-        {/* INNER CARD BODY */}
+        {/* ========================================================
+            BACKGROUND ARTWORK: DYNAMIC DIAGONAL SLASH BANDS & DOTS
+           ======================================================== */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <svg className="w-full h-full" viewBox="0 0 540 840" fill="none">
+            {/* Subtle Dot Matrix in upper left */}
+            <defs>
+              <pattern id={`dots-${cardId}`} width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="9" cy="9" r="1.8" fill={theme.slashDark} opacity="0.35" />
+              </pattern>
+            </defs>
+            <rect x="30" y="80" width="220" height="280" fill={`url(#dots-${cardId})`} opacity="0.5" />
+
+            {/* Layer 1: Dark Ochre Diagonal Sweep (Shadow under layer 2) */}
+            <path
+              d="M-50,420 L380,80 L440,110 L-20,490 Z"
+              fill={theme.slashDark}
+              opacity="0.4"
+            />
+
+            {/* Layer 2: Main Diagonal Golden Ribbon Cutting Upward */}
+            <path
+              d="M-80,480 L400,30 L560,90 L80,560 Z"
+              fill={theme.slashLight}
+              opacity="0.55"
+            />
+
+            {/* Layer 3: Secondary Accent Slash Band */}
+            <path
+              d="M120,480 L560,110 L600,160 L180,540 Z"
+              fill={theme.slashDark}
+              opacity="0.28"
+            />
+
+            {/* Layer 4: Top-right curved halo flare */}
+            <path
+              d="M260,20 C360,60 520,100 540,240 L540,20 Z"
+              fill={theme.slashAccent}
+              opacity="0.3"
+            />
+
+            {/* Bottom Dark Slash accent above stats */}
+            <path
+              d="M130,470 L240,360 L260,375 L150,485 Z"
+              fill={theme.slashDark}
+              opacity="0.55"
+            />
+          </svg>
+        </div>
+
+        {/* SPECULAR INTERACTIVE FOIL REFLECTION */}
         <div
-          className="relative w-full h-full overflow-hidden flex flex-col justify-between"
+          className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-300"
           style={{
-            ...shapeStyle,
-            background: theme.innerBg,
-            color: '#ffffff',
+            opacity: glarePos.opacity,
+            background: `radial-gradient(circle 360px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.45) 0%, transparent 70%)`,
           }}
-        >
-          {/* BACKGROUND TEXTURE: Carbon weave, cricket pitch watermark & floodlights */}
-          <div className="absolute inset-0 pointer-events-none opacity-25 overflow-hidden">
-            <svg className="w-full h-full" viewBox="0 0 540 820" fill="none">
-              <defs>
-                <pattern id={`carbon-pat-${cardId}`} width="12" height="12" patternUnits="userSpaceOnUse">
-                  <path d="M0 6 L6 0 L12 6 L6 12 Z" fill="rgba(255,255,255,0.08)" />
-                </pattern>
-                <linearGradient id={`seam-${cardId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={theme.textGold} stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="transparent" />
-                </linearGradient>
-              </defs>
+        />
 
-              <rect width="540" height="820" fill={`url(#carbon-pat-${cardId})`} />
-
-              {/* Radiant Stadium Floodlight Rings */}
-              <circle cx="340" cy="220" r="280" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" strokeDasharray="8 6" opacity="0.45" />
-              <circle cx="340" cy="220" r="190" stroke={`url(#seam-${cardId})`} strokeWidth="2" opacity="0.5" />
-              <line x1="340" y1="220" x2="540" y2="20" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
-              <line x1="340" y1="220" x2="120" y2="40" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
-              <line x1="340" y1="220" x2="50" y2="450" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
-
-              {/* Faint 99 watermark */}
-              <text
-                x="50%"
-                y="52%"
-                dominantBaseline="middle"
-                textAnchor="middle"
-                fill={theme.textGold}
-                fontSize="240"
-                fontWeight="900"
-                opacity="0.05"
-                fontFamily="var(--font-bebas)"
-              >
-                99
-              </text>
-            </svg>
-          </div>
-
-          {/* INNER BEVEL OUTLINE */}
-          <div
-            className="absolute inset-[1.4cqw] pointer-events-none"
-            style={{
-              ...shapeStyle,
-              border: `0.3cqw solid ${theme.innerBorder}`,
-            }}
-          />
-
-          {/* INTERACTIVE HOLOGRAPHIC FOIL GLARE */}
-          <div
-            className="absolute inset-0 pointer-events-none mix-blend-color-dodge transition-opacity duration-300"
-            style={{
-              opacity: glarePos.opacity,
-              background: `radial-gradient(circle 320px at ${glarePos.x}% ${glarePos.y}%, rgba(255, 255, 255, 0.45) 0%, rgba(120, 240, 200, 0.25) 25%, rgba(255, 215, 0, 0.2) 45%, transparent 70%)`,
-            }}
-          />
-
-          {/* METALLIC DIAGONAL SHEEN OVERLAY */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay"
-            style={{
-              background:
-                'linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.6) 48%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.6) 52%, transparent 100%)',
-            }}
-          />
-
-          {/* ========================================================
-              CARD CONTENT
-             ======================================================== */}
-          <div className="relative z-10 w-full h-full p-[4cqw] flex flex-col justify-between">
+        {/* ========================================================
+            CARD CONTENT STRUCTURE
+           ======================================================== */}
+        <div className="relative z-10 w-full h-full flex flex-col justify-between pt-[4cqw] pb-[3cqw]">
+          
+          {/* ======================================================
+              UPPER SECTION: LEFT PILLAR + RIGHT PLAYER SILHOUETTE
+             ====================================================== */}
+          <div className="relative flex justify-between items-start px-[5cqw] h-[48cqw]">
             
-            {/* TOP HEADER: BRAND CREST + EDITION */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-[1.2cqw] px-[1cqw]">
-              <div className="flex items-center gap-[1.2cqw]">
-                <span className="text-[3.2cqw]">🏏</span>
-                <span className="font-display tracking-widest text-[3.2cqw] text-white/90">
-                  GIT<span style={{ color: theme.textGold }}>CRIC</span>
-                </span>
-                <span className="text-[2.2cqw] px-[1.2cqw] py-[0.2cqw] rounded bg-white/10 font-mono-code font-bold tracking-wider text-white/80">
-                  2026 EDITION
-                </span>
-              </div>
-
-              <div className="flex items-center gap-[1cqw]">
-                <span style={{ color: theme.textGold }} className="text-[3cqw]">
-                  {theme.crown}
-                </span>
-                <span
-                  className="font-display tracking-wider text-[3.4cqw] uppercase font-bold"
-                  style={{ color: theme.textGold }}
-                >
-                  {tier}
-                </span>
-              </div>
-            </div>
-
-            {/* HERO SECTION: LEFT OVR PILLAR + RIGHT HERO PORTRAIT */}
-            <div className="relative flex justify-between items-start mt-[1.5cqw] h-[45cqw]">
+            {/* LEFT PILLAR: CREST + FLAG + POSITION + OVR RATING */}
+            <div className="flex flex-col items-center w-[18cqw] pt-[4cqw] z-20">
               
-              {/* LEFT PILLAR: OVR + POSITION + NATION + LANGUAGE */}
-              <div className="flex flex-col items-center w-[21cqw] pt-[1cqw] z-20">
-                <div className="relative flex flex-col items-center">
-                  <span
-                    className="font-card font-black leading-[0.84] tracking-tighter"
-                    style={{
-                      fontSize: '21cqw',
-                      color: '#ffffff',
-                      textShadow: `0 4px 14px ${theme.cardGlow}, 0 1px 2px rgba(0,0,0,0.9)`,
-                    }}
-                  >
-                    {stats.ovr}
-                  </span>
-
-                  {/* Position Pill */}
-                  <div
-                    className="mt-[0.6cqw] px-[2.4cqw] py-[0.5cqw] rounded-[1.2cqw] font-card font-black tracking-wider uppercase text-center shadow-lg"
-                    style={{
-                      fontSize: '6.4cqw',
-                      lineHeight: 1,
-                      color: posAccent.color,
-                      backgroundColor: posAccent.bg,
-                      border: `0.35cqw solid ${posAccent.border}`,
-                      boxShadow: `0 0 10px ${posAccent.border}44`,
-                    }}
-                  >
-                    {position}
-                  </div>
-                </div>
-
-                {/* Vertical Divider Bead */}
-                <div
-                  className="w-[11cqw] h-[0.35cqw] my-[2cqw] rounded-full"
-                  style={{
-                    background: `linear-gradient(90deg, transparent 0%, ${theme.textGold} 50%, transparent 100%)`,
-                  }}
-                />
-
-                {/* Country Flag Badge (Coin Frame) */}
-                <div
-                  className="flex items-center justify-center w-[10.5cqw] h-[7.5cqw] rounded-[1.4cqw] bg-black/40 border border-white/20 shadow-md backdrop-blur-xs overflow-hidden"
-                  style={{ fontSize: '5.8cqw' }}
-                  title={`Country: ${countryCode}`}
-                >
-                  {getFlagEmoji(countryCode)}
-                </div>
-
-                {/* Top Language Crest */}
-                <div
-                  className="mt-[1.6cqw] px-[2cqw] py-[0.6cqw] rounded-[1.2cqw] font-mono-code font-bold uppercase tracking-wider text-center max-w-[19cqw] truncate shadow-sm"
-                  style={{
-                    fontSize: '3.2cqw',
-                    backgroundColor: theme.badgeBg,
-                    border: `0.25cqw solid ${theme.badgeBorder}`,
-                    color: theme.badgeText,
-                  }}
-                >
-                  {topLanguage.length > 5 ? topLanguage.slice(0, 4) : topLanguage}
-                </div>
-              </div>
-
-              {/* RIGHT HERO PORTRAIT: Cutout Avatar with Stadium Flare */}
-              <div className="relative w-[36cqw] h-[46cqw] mr-[0.5cqw] flex items-center justify-center">
-                {/* Radiant Floodlight Aura */}
-                <div
-                  className="absolute inset-0 rounded-full blur-2xl pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle, ${theme.cardGlow} 0%, transparent 70%)`,
-                  }}
-                />
-
-                {/* Avatar with dynamic edge feathering */}
-                <div
-                  className="relative w-full h-full overflow-hidden"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 72% 88% at 50% 44%, black 65%, transparent 98%)',
-                    maskImage:
-                      'radial-gradient(ellipse 72% 88% at 50% 44%, black 65%, transparent 98%)',
-                  }}
-                >
-                  <Image
-                    src={user.avatar_url}
-                    alt={`${user.login} avatar`}
-                    fill
-                    sizes="(max-width: 768px) 300px, 450px"
-                    priority
-                    className="object-cover object-center filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.7)]"
+              {/* 1. Shield Crest Emblem with 3 Stars & Cricket Ball */}
+              <div className="relative w-[14.5cqw] h-[17.5cqw] flex items-center justify-center filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.18)] mb-[1.5cqw]">
+                <svg viewBox="0 0 100 120" className="w-full h-full" fill="none">
+                  {/* Outer Shield Rim */}
+                  <path
+                    d="M10 12 C35 12 50 4 50 4 C50 4 65 12 90 12 C90 65 75 98 50 114 C25 98 10 65 10 12 Z"
+                    fill={theme.crestFill}
+                    stroke={theme.crestBorder}
+                    strokeWidth="5"
                   />
-                </div>
-
-                {/* Golden Cricket Ball Emblem at Avatar Base */}
-                <div
-                  className="absolute bottom-1 right-2 flex items-center justify-center w-[7.8cqw] h-[7.8cqw] rounded-full border shadow-lg backdrop-blur-md"
-                  style={{
-                    backgroundColor: 'rgba(10, 8, 4, 0.75)',
-                    borderColor: theme.textGold,
-                    boxShadow: `0 0 12px ${theme.cardGlow}`,
-                  }}
-                >
-                  <span style={{ fontSize: '4.2cqw' }}>🏏</span>
-                </div>
+                  {/* Inner Pinstripe */}
+                  <path
+                    d="M16 18 C36 18 50 11 50 11 C50 11 64 18 84 18 C84 62 70 92 50 106 C30 92 16 62 16 18 Z"
+                    fill="none"
+                    stroke={theme.crestBorder}
+                    strokeWidth="1.5"
+                    opacity="0.5"
+                  />
+                  {/* 3 Stars */}
+                  <g fill={theme.crestBorder}>
+                    <polygon points="32,28 34,33 39,33 35,36 37,41 32,38 27,41 29,36 25,33 30,33" />
+                    <polygon points="50,23 52.5,29 58,29 53.5,32.5 55.5,38 50,34.5 44.5,38 46.5,32.5 42,29 47.5,29" />
+                    <polygon points="68,28 70,33 75,33 71,36 73,41 68,38 63,41 65,36 61,33 66,33" />
+                  </g>
+                  {/* Cricket Ball & Seam */}
+                  <circle cx="50" cy="68" r="22" stroke={theme.crestBorder} strokeWidth="3" fill="none" />
+                  <path
+                    d="M36 54 C46 64 54 72 64 82 M34 60 C44 70 52 78 62 88"
+                    stroke={theme.crestBorder}
+                    strokeWidth="2.5"
+                    strokeDasharray="3 2"
+                  />
+                </svg>
               </div>
-            </div>
 
-            {/* NAMEPLATE BANNER: Beveled Metallic Ribbon */}
-            <div className="relative my-[1.2cqw] w-full">
-              <div
-                className="relative w-full py-[1.2cqw] px-[2cqw] flex flex-col items-center justify-center rounded-[1.6cqw] border shadow-xl overflow-hidden"
+              {/* 2. Country Flag (Wide clean rectangle with subtle shadow) */}
+              <div className="relative w-[13.5cqw] h-[8.5cqw] rounded-[0.6cqw] overflow-hidden shadow-md border border-black/15 bg-white mb-[1.2cqw]">
+                <img
+                  src={flagUrl}
+                  alt={countryCode || 'Country'}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              {/* 3. Position (ST / BAT / BWL / ALL / WK / CAP) in bold condensed font */}
+              <span
+                className="font-display font-extrabold uppercase tracking-tight leading-none text-center"
                 style={{
-                  background: theme.plateBg,
-                  borderColor: theme.innerBorder,
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.6)',
+                  fontSize: '9.5cqw',
+                  color: theme.textDark,
+                  letterSpacing: '0.02em',
                 }}
               >
-                <div
-                  className="absolute top-0 inset-x-0 h-[0.3cqw] opacity-75"
-                  style={{
-                    background: `linear-gradient(90deg, transparent 0%, ${theme.textGold} 50%, transparent 100%)`,
-                  }}
-                />
+                {position}
+              </span>
 
-                {/* Player Name */}
-                <h2
-                  className="font-display font-black tracking-widest uppercase text-center w-full truncate leading-none"
-                  style={{
-                    fontSize: user.login.length > 13 ? '8.8cqw' : '10.8cqw',
-                    color: '#ffffff',
-                    textShadow: '0 2px 8px rgba(0,0,0,0.8)',
-                    letterSpacing: '0.06em',
-                  }}
-                  title={user.name || user.login}
-                >
-                  {(user.name || user.login).toUpperCase()}
-                </h2>
-
-                {/* Archetype Title with Stars */}
-                <div className="flex items-center gap-[1.2cqw] mt-[0.5cqw]">
-                  <span style={{ color: theme.textGold }} className="text-[2.6cqw]">
-                    ◆
-                  </span>
-                  <span
-                    className="font-mono-code font-bold uppercase tracking-wider text-[2.7cqw]"
-                    style={{ color: theme.textGold }}
-                  >
-                    {archetype.name}
-                  </span>
-                  <span style={{ color: theme.textGold }} className="text-[2.6cqw]">
-                    ◆
-                  </span>
-                </div>
-              </div>
+              {/* 4. OVR Rating Number */}
+              <span
+                className="font-display font-extrabold leading-[0.88] tracking-tighter text-center mt-[0.2cqw]"
+                style={{
+                  fontSize: '16cqw',
+                  color: theme.textDark,
+                }}
+              >
+                {stats.ovr}
+              </span>
             </div>
 
-            {/* 6 CRICKET STATS SCORECARD PLATE (2 Columns x 3 Rows) */}
-            <div
-              className="relative w-full rounded-[2cqw] p-[2.2cqw] border shadow-xl"
-              style={{
-                background: theme.plateBg,
-                borderColor: theme.innerBorder,
-              }}
-            >
-              {/* Center Vertical Divider */}
+            {/* RIGHT PLAYER SILHOUETTE / AVATAR */}
+            <div className="relative w-[40cqw] h-[48cqw] flex items-end justify-center">
+              {/* Soft Drop Shadow behind player */}
               <div
-                className="absolute inset-y-[2cqw] left-1/2 -translate-x-1/2 w-[0.25cqw] rounded-full opacity-35"
-                style={{ backgroundColor: theme.textGold }}
+                className="absolute inset-0 rounded-full blur-xl pointer-events-none opacity-40"
+                style={{ background: theme.slashDark }}
               />
 
-              <div className="grid grid-cols-2 gap-x-[4.5cqw] gap-y-[1cqw]">
-                {/* Stat 1: BAT */}
-                <div className="flex items-baseline justify-between pr-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.bat >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.bat >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.bat}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    BAT
-                  </span>
-                </div>
-
-                {/* Stat 2: BWL */}
-                <div className="flex items-baseline justify-between pl-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.bwl >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.bwl >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.bwl}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    BWL
-                  </span>
-                </div>
-
-                {/* Stat 3: FLD */}
-                <div className="flex items-baseline justify-between pr-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.fld >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.fld >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.fld}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    FLD
-                  </span>
-                </div>
-
-                {/* Stat 4: FIT */}
-                <div className="flex items-baseline justify-between pl-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.fit >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.fit >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.fit}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    FIT
-                  </span>
-                </div>
-
-                {/* Stat 5: SPD */}
-                <div className="flex items-baseline justify-between pr-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.spd >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.spd >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.spd}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    SPD
-                  </span>
-                </div>
-
-                {/* Stat 6: EXP */}
-                <div className="flex items-baseline justify-between pl-[1.5cqw]">
-                  <span
-                    className="font-card font-black leading-none"
-                    style={{
-                      fontSize: '7.8cqw',
-                      color: stats.exp >= 90 ? theme.textGold : '#ffffff',
-                      textShadow: stats.exp >= 90 ? `0 0 10px ${theme.cardGlow}` : 'none',
-                    }}
-                  >
-                    {stats.exp}
-                  </span>
-                  <span className="font-display tracking-widest text-[5.4cqw] text-white/70 font-bold">
-                    EXP
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* BOTTOM AUTHENTICITY EMBLEM & FOOTER */}
-            <div className="flex items-center justify-between pt-[1.4cqw] px-[2cqw] border-t border-white/10 text-white/60 font-mono-code font-bold uppercase text-[2.7cqw] tracking-wider">
-              <div className="flex items-center gap-[1cqw]">
-                <span style={{ color: theme.textGold }}>★</span>
-                <span>GITCRIC.COM</span>
-              </div>
-
-              {/* Center Hologram Authenticity Notch */}
+              {/* Player Image / Silhouette */}
               <div
-                className="flex items-center justify-center px-[2cqw] py-[0.4cqw] rounded-full text-[2.2cqw] tracking-widest"
+                className="relative w-full h-full overflow-hidden"
                 style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  border: `0.2cqw solid ${theme.innerBorder}`,
-                  color: theme.textGold,
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, black 80%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, black 80%, transparent 100%)',
                 }}
               >
-                VERIFIED
-              </div>
-
-              <div className="truncate max-w-[18cqw]">
-                @{user.login}
+                <Image
+                  src={user.avatar_url}
+                  alt={`${user.login} portrait`}
+                  fill
+                  sizes="(max-width: 768px) 320px, 480px"
+                  priority
+                  className="object-cover object-bottom filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]"
+                />
               </div>
             </div>
-
           </div>
+
+          {/* ======================================================
+              MIDDLE SECTION: THE HORIZONTAL NAMEPLATE SHELF
+             ====================================================== */}
+          <div className="relative w-full my-[0.5cqw] z-20">
+            <div
+              className="w-full py-[1.4cqw] px-[4cqw] flex flex-col items-center justify-center shadow-xs"
+              style={{
+                background: theme.nameplateBg,
+                borderTop: '0.2cqw solid rgba(255,255,255,0.6)',
+                borderBottom: '0.2cqw solid rgba(0,0,0,0.08)',
+              }}
+            >
+              {/* Bold Condensed Player Name */}
+              <h2
+                className="font-display font-black tracking-wider uppercase text-center w-full truncate leading-none"
+                style={{
+                  fontSize: user.login.length > 13 ? '8.8cqw' : '10.8cqw',
+                  color: theme.textDark,
+                  letterSpacing: '0.04em',
+                }}
+                title={user.name || user.login}
+              >
+                {(user.name || user.login).toUpperCase()}
+              </h2>
+
+              {/* Thin Horizontal Divider Line right below the name */}
+              <div
+                className="w-full h-[0.25cqw] mt-[1cqw] rounded-full"
+                style={{ backgroundColor: theme.dividerColor }}
+              />
+            </div>
+          </div>
+
+          {/* ======================================================
+              LOWER SECTION: THE 6 STATS SCORECARD GRID
+             ====================================================== */}
+          <div className="relative w-full px-[7cqw] py-[1cqw] z-20">
+            {/* Center Vertical Divider Line between column 1 and column 2 */}
+            <div
+              className="absolute inset-y-[1cqw] left-1/2 -translate-x-1/2 w-[0.25cqw] rounded-full"
+              style={{ backgroundColor: theme.dividerColor }}
+            />
+
+            <div className="grid grid-cols-2 gap-x-[8cqw] gap-y-[0.6cqw]">
+              {/* Row 1 */}
+              <div className="flex items-center justify-start gap-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.bat}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  BAT
+                </span>
+              </div>
+
+              <div className="flex items-center justify-start gap-[2cqw] pl-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.bwl}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  BWL
+                </span>
+              </div>
+
+              {/* Row 2 */}
+              <div className="flex items-center justify-start gap-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.fld}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  FLD
+                </span>
+              </div>
+
+              <div className="flex items-center justify-start gap-[2cqw] pl-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.fit}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  FIT
+                </span>
+              </div>
+
+              {/* Row 3 */}
+              <div className="flex items-center justify-start gap-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.spd}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  SPD
+                </span>
+              </div>
+
+              <div className="flex items-center justify-start gap-[2cqw] pl-[2cqw]">
+                <span
+                  className="font-display font-extrabold leading-none text-left"
+                  style={{ fontSize: '9.2cqw', color: theme.textDark }}
+                >
+                  {stats.exp}
+                </span>
+                <span
+                  className="font-display font-extrabold tracking-wider leading-none text-left"
+                  style={{ fontSize: '8.4cqw', color: theme.textDark }}
+                >
+                  EXP
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* ======================================================
+              BOTTOM APEX: ROUND HOLOGRAM AUTHENTICITY STICKER
+             ====================================================== */}
+          <div className="relative flex justify-center items-center pb-[0.8cqw] z-30">
+            <div
+              className="flex items-center justify-center w-[8.2cqw] h-[8.2cqw] rounded-full bg-white border border-black/25 shadow-lg transform -rotate-12 hover:rotate-0 transition-transform duration-300"
+              style={{
+                boxShadow: '0 4px 10px rgba(0,0,0,0.25)',
+              }}
+              title="GitCric Official Authenticity Seal"
+            >
+              <div className="w-[7.2cqw] h-[7.2cqw] rounded-full border border-dashed border-black/30 flex items-center justify-center bg-gradient-to-tr from-gray-100 to-white">
+                <span className="font-display font-black text-[3.8cqw] text-black leading-none">
+                  🏏
+                </span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>

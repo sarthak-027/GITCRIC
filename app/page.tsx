@@ -7,7 +7,7 @@ import { SearchForm } from '@/components/SearchForm';
 import { CardFan } from '@/components/CardFan';
 import { LiveCounter } from '@/components/LiveCounter';
 import { StarButton } from '@/components/StarButton';
-import { Coffee, HelpCircle, X, ExternalLink, Sparkles } from 'lucide-react';
+import { Coffee, HelpCircle, X, ExternalLink, Sparkles } from '@/components/Icons';
 
 export default function HomePage() {
   const [showHowItWorks, setShowHowItWorks] = useState(false);

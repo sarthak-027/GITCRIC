@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ProfileCardData } from '@/lib/types';
-import { Star } from 'lucide-react';
+import { Star } from '@/components/Icons';
 
 interface StatsPanelProps {
   cardData: ProfileCardData;
