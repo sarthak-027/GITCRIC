@@ -34,7 +34,7 @@ export async function GET(
           position: 'relative',
         }}
       >
-        {/* Glow circles */}
+        {/* Ambient Glows */}
         <div
           style={{
             position: 'absolute',
@@ -43,7 +43,7 @@ export async function GET(
             width: '600px',
             height: '600px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(57,211,83,0.25) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(57,211,83,0.2) 0%, transparent 70%)',
           }}
         />
         <div
@@ -54,7 +54,7 @@ export async function GET(
             width: '500px',
             height: '500px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(245, 208, 70, 0.45) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(218, 185, 110, 0.4) 0%, transparent 70%)',
           }}
         />
 
@@ -110,10 +110,10 @@ export async function GET(
                 padding: '12px 24px',
                 borderRadius: '16px',
                 backgroundColor: 'rgba(255,255,255,0.06)',
-                border: '2px solid #ffd700',
+                border: '2px solid #D8C28A',
               }}
             >
-              <span style={{ fontSize: '50px', fontWeight: 900, color: '#ffd700' }}>
+              <span style={{ fontSize: '50px', fontWeight: 900, color: '#D8C28A' }}>
                 {ovr}
               </span>
               <span style={{ fontSize: '22px', fontWeight: 800, color: '#ffffff' }}>
@@ -126,31 +126,31 @@ export async function GET(
           </div>
         </div>
 
-        {/* Right Side: Exact Physical FUT Trading Plaque */}
+        {/* Right Side: Exact White/Gold Plaque Card */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             width: '340px',
-            height: '520px',
+            height: '530px',
             borderRadius: '24px',
-            border: '4px solid #f6d860',
-            background: 'linear-gradient(165deg, #f9df68 0%, #e8c442 45%, #c79e27 100%)',
-            padding: '20px',
-            color: '#1a1813',
+            border: '6px solid #8e7743',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 45%, #F1EDE4 100%)',
+            padding: '24px 20px',
+            color: '#5A481E',
             position: 'relative',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.9)',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.85)',
             zIndex: 10,
           }}
         >
           {/* Top Info */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <span style={{ fontSize: '22px', fontWeight: 900, color: '#1a1813', letterSpacing: '1px' }}>
-                {position}
-              </span>
-              <span style={{ fontSize: '56px', fontWeight: 900, lineHeight: 0.9, color: '#1a1813' }}>
+              <span style={{ fontSize: '56px', fontWeight: 900, lineHeight: 0.85, color: '#5A481E' }}>
                 {ovr}
+              </span>
+              <span style={{ fontSize: '22px', fontWeight: 900, color: '#5A481E', marginTop: '4px' }}>
+                {position}
               </span>
             </div>
             <img
@@ -160,37 +160,41 @@ export async function GET(
                 width: '130px',
                 height: '130px',
                 borderRadius: '65px',
-                border: '3px solid #1a1813',
+                border: '3px solid #8e7743',
               }}
             />
           </div>
 
-          {/* Nameplate Shelf */}
+          {/* Name & Divider */}
           <div
             style={{
               marginTop: 'auto',
-              marginBottom: '14px',
+              marginBottom: '12px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              backgroundColor: '#ffe98a',
-              padding: '8px 12px',
-              borderRadius: '8px',
-              borderBottom: '2px solid rgba(0,0,0,0.2)',
             }}
           >
             <span
               style={{
-                fontSize: '26px',
+                fontSize: '28px',
                 fontWeight: 900,
                 textTransform: 'uppercase',
                 textAlign: 'center',
                 letterSpacing: '1px',
-                color: '#1a1813',
+                color: '#56441b',
               }}
             >
               {handle}
             </span>
+            <div
+              style={{
+                width: '100%',
+                height: '2px',
+                backgroundColor: 'rgba(90, 72, 30, 0.25)',
+                marginTop: '8px',
+              }}
+            />
           </div>
 
           {/* 6 Stats Grid */}
@@ -199,20 +203,20 @@ export async function GET(
               display: 'flex',
               flexDirection: 'column',
               gap: '6px',
-              padding: '10px 14px',
+              padding: '6px 12px',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900 }}>
-              <span>{profile?.stats.bat || 88} BAT</span>
-              <span>{profile?.stats.bwl || 82} BWL</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900, color: '#56441b' }}>
+              <span>{profile?.stats.bat || 88} <span style={{ color: '#8e7743', fontSize: '14px' }}>BAT</span></span>
+              <span>{profile?.stats.bwl || 82} <span style={{ color: '#8e7743', fontSize: '14px' }}>BWL</span></span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900 }}>
-              <span>{profile?.stats.fld || 85} FLD</span>
-              <span>{profile?.stats.fit || 90} FIT</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900, color: '#56441b' }}>
+              <span>{profile?.stats.fld || 85} <span style={{ color: '#8e7743', fontSize: '14px' }}>FLD</span></span>
+              <span>{profile?.stats.fit || 90} <span style={{ color: '#8e7743', fontSize: '14px' }}>FIT</span></span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900 }}>
-              <span>{profile?.stats.spd || 89} SPD</span>
-              <span>{profile?.stats.exp || 94} EXP</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '18px', fontWeight: 900, color: '#56441b' }}>
+              <span>{profile?.stats.spd || 89} <span style={{ color: '#8e7743', fontSize: '14px' }}>SPD</span></span>
+              <span>{profile?.stats.exp || 94} <span style={{ color: '#8e7743', fontSize: '14px' }}>EXP</span></span>
             </div>
           </div>
         </div>

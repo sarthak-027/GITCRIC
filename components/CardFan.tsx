@@ -30,7 +30,7 @@ export function CardFan() {
       <div className="absolute w-[440px] h-[440px] rounded-full border border-dashed border-[#39d353]/15 animate-spin-slow pointer-events-none" />
 
       {/* Fanned Cards */}
-      <div className="relative w-[230px] sm:w-[280px] aspect-[540/840] flex items-center justify-center">
+      <div className="relative w-[230px] sm:w-[280px] aspect-[540/850] flex items-center justify-center">
         {cards.map((c, index) => {
           const profile = MOCK_PROFILES[c.key];
           if (!profile) return null;
