@@ -4,11 +4,14 @@ import React, { useRef, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ProfileCardData, Tier } from '@/lib/types';
 
+export type CardShape = 'shield' | 'slab' | 'crest';
+
 interface CricketCardProps {
   cardData: ProfileCardData;
   enableTilt?: boolean;
   className?: string;
   cardId?: string;
+  shape?: CardShape;
 }
 
 export function CricketCard({
@@ -16,6 +19,7 @@ export function CricketCard({
   enableTilt = false,
   className = '',
   cardId = 'cricket-card',
+  shape = 'shield',
 }: CricketCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
@@ -27,7 +31,6 @@ export function CricketCard({
     stats,
     tier,
     position,
-    positionLabel,
     topLanguage,
     countryCode,
     archetype,
@@ -49,11 +52,11 @@ export function CricketCard({
       setGlarePos({ x: px, y: py, opacity: 0.85 });
 
       if (enableTilt) {
-        const rotateX = -((y - centerY) / centerY) * 14;
-        const rotateY = ((x - centerX) / centerX) * 14;
+        const rotateX = -((y - centerY) / centerY) * 13;
+        const rotateY = ((x - centerX) / centerX) * 13;
 
         setTiltStyle({
-          transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`,
+          transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`,
           transition: 'transform 0.08s ease-out',
         });
       }
@@ -103,7 +106,6 @@ export function CricketCard({
           badgeBorder: 'rgba(255, 215, 0, 0.5)',
           badgeText: '#fff1a8',
           crown: '👑',
-          shimmerColor: 'rgba(255, 235, 160, 0.35)',
         };
       case 'Gold':
         return {
@@ -118,7 +120,6 @@ export function CricketCard({
           badgeBorder: 'rgba(245, 208, 118, 0.45)',
           badgeText: '#fff2b8',
           crown: '★',
-          shimmerColor: 'rgba(255, 225, 130, 0.3)',
         };
       case 'Silver':
         return {
@@ -133,7 +134,6 @@ export function CricketCard({
           badgeBorder: 'rgba(226, 232, 240, 0.45)',
           badgeText: '#ffffff',
           crown: '⚔️',
-          shimmerColor: 'rgba(255, 255, 255, 0.3)',
         };
       case 'Bronze':
       default:
@@ -149,7 +149,6 @@ export function CricketCard({
           badgeBorder: 'rgba(200, 149, 108, 0.45)',
           badgeText: '#fce7d9',
           crown: '🛡️',
-          shimmerColor: 'rgba(240, 190, 160, 0.3)',
         };
     }
   };
@@ -175,9 +174,31 @@ export function CricketCard({
 
   const posAccent = getPositionAccent();
 
-  // The iconic trading card shield clip-path polygon (chamfered corners + bottom apex point)
-  const shieldClip =
-    'polygon(10% 0%, 90% 0%, 100% 6.5%, 100% 87%, 86% 95.5%, 50% 100%, 14% 95.5%, 0% 87%, 0% 6.5%)';
+  // Shape clip styles
+  const getShapeStyle = () => {
+    switch (shape) {
+      case 'slab':
+        return {
+          clipPath: undefined,
+          borderRadius: '5.2cqw',
+        };
+      case 'crest':
+        return {
+          clipPath:
+            'polygon(10% 0%, 90% 0%, 100% 6.5%, 100% 87%, 86% 95.5%, 50% 100%, 14% 95.5%, 0% 87%, 0% 6.5%)',
+          borderRadius: undefined,
+        };
+      case 'shield':
+      default:
+        // Smooth curved trading card shield (inspired by gitfut and EA FC)
+        return {
+          clipPath: `url(#shield-clip-${cardId})`,
+          borderRadius: undefined,
+        };
+    }
+  };
+
+  const shapeStyle = getShapeStyle();
 
   return (
     <div
@@ -192,7 +213,17 @@ export function CricketCard({
       }}
       className={`relative w-full aspect-[540/820] select-none perspective-1000 transition-shadow duration-300 ${className}`}
     >
-      {/* Outer Atmospheric Aura Glow */}
+      {/* SVG ClipPath Definition for Smooth Curved Shield */}
+      <svg width="0" height="0" className="absolute pointer-events-none">
+        <defs>
+          <clipPath id={`shield-clip-${cardId}`} clipPathUnits="objectBoundingBox">
+            {/* Smooth bezier curves: rounded top shoulders + elegant swooping bottom shield apex */}
+            <path d="M 0.08,0 L 0.92,0 C 0.965,0 1.0,0.024 1.0,0.055 L 1.0,0.76 C 1.0,0.875 0.74,0.962 0.50,1.0 C 0.26,0.962 0.0,0.875 0.0,0.76 L 0.0,0.055 C 0.0,0.024 0.035,0 0.08,0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      {/* Atmospheric Ambient Aura Glow */}
       <div
         className="absolute -inset-4 blur-2xl pointer-events-none transition-opacity duration-500"
         style={{
@@ -201,11 +232,11 @@ export function CricketCard({
         }}
       />
 
-      {/* CHASSIS OUTER SHELL (Faceted Shield Shape) */}
+      {/* OUTER METALLIC CHASSIS */}
       <div
-        className="relative w-full h-full p-[0.9cqw] shadow-2xl [container-type:inline-size] transition-transform duration-150"
+        className="relative w-full h-full p-[0.9cqw] shadow-2xl [container-type:inline-size]"
         style={{
-          clipPath: shieldClip,
+          ...shapeStyle,
           background: theme.chassisBorder,
         }}
       >
@@ -213,50 +244,41 @@ export function CricketCard({
         <div
           className="relative w-full h-full overflow-hidden flex flex-col justify-between"
           style={{
-            clipPath: shieldClip,
+            ...shapeStyle,
             background: theme.innerBg,
             color: '#ffffff',
           }}
         >
-          {/* BACKGROUND TEXTURE: Luxury Carbon Weave & Chevrons */}
+          {/* BACKGROUND TEXTURE: Carbon weave, cricket pitch watermark & floodlights */}
           <div className="absolute inset-0 pointer-events-none opacity-25 overflow-hidden">
             <svg className="w-full h-full" viewBox="0 0 540 820" fill="none">
               <defs>
-                <pattern id={`carbon-${cardId}`} width="12" height="12" patternUnits="userSpaceOnUse">
+                <pattern id={`carbon-pat-${cardId}`} width="12" height="12" patternUnits="userSpaceOnUse">
                   <path d="M0 6 L6 0 L12 6 L6 12 Z" fill="rgba(255,255,255,0.08)" />
                 </pattern>
-                {/* Cricket Seam Curved Lines */}
-                <linearGradient id="seamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={theme.textGold} stopOpacity="0.3" />
+                <linearGradient id={`seam-${cardId}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor={theme.textGold} stopOpacity="0.35" />
                   <stop offset="100%" stopColor="transparent" />
                 </linearGradient>
               </defs>
 
-              <rect width="540" height="820" fill={`url(#carbon-${cardId})`} />
+              <rect width="540" height="820" fill={`url(#carbon-pat-${cardId})`} />
 
-              {/* Radiant Stadium Floodlight Rays */}
-              <circle cx="340" cy="220" r="280" stroke="url(#seamGrad)" strokeWidth="1.5" strokeDasharray="8 6" opacity="0.4" />
-              <circle cx="340" cy="220" r="190" stroke="url(#seamGrad)" strokeWidth="2" opacity="0.5" />
-              <line x1="340" y1="220" x2="540" y2="20" stroke="url(#seamGrad)" strokeWidth="1.5" />
-              <line x1="340" y1="220" x2="120" y2="40" stroke="url(#seamGrad)" strokeWidth="1.5" />
-              <line x1="340" y1="220" x2="50" y2="450" stroke="url(#seamGrad)" strokeWidth="1.5" />
+              {/* Radiant Stadium Floodlight Rings */}
+              <circle cx="340" cy="220" r="280" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" strokeDasharray="8 6" opacity="0.45" />
+              <circle cx="340" cy="220" r="190" stroke={`url(#seam-${cardId})`} strokeWidth="2" opacity="0.5" />
+              <line x1="340" y1="220" x2="540" y2="20" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
+              <line x1="340" y1="220" x2="120" y2="40" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
+              <line x1="340" y1="220" x2="50" y2="450" stroke={`url(#seam-${cardId})`} strokeWidth="1.5" />
 
-              {/* Cricket Pitch Wicket Watermark */}
-              <g transform="translate(240, 150)" opacity="0.06">
-                <line x1="0" y1="0" x2="60" y2="0" stroke="currentColor" strokeWidth="6" />
-                <line x1="10" y1="0" x2="10" y2="180" stroke="currentColor" strokeWidth="6" />
-                <line x1="30" y1="0" x2="30" y2="180" stroke="currentColor" strokeWidth="6" />
-                <line x1="50" y1="0" x2="50" y2="180" stroke="currentColor" strokeWidth="6" />
-              </g>
-
-              {/* Giant Faint 99 watermark */}
+              {/* Faint 99 watermark */}
               <text
                 x="50%"
                 y="52%"
                 dominantBaseline="middle"
                 textAnchor="middle"
                 fill={theme.textGold}
-                fontSize="250"
+                fontSize="240"
                 fontWeight="900"
                 opacity="0.05"
                 fontFamily="var(--font-bebas)"
@@ -268,9 +290,9 @@ export function CricketCard({
 
           {/* INNER BEVEL OUTLINE */}
           <div
-            className="absolute inset-[1.4cqw] pointer-events-none rounded-t-[1cqw]"
+            className="absolute inset-[1.4cqw] pointer-events-none"
             style={{
-              clipPath: shieldClip,
+              ...shapeStyle,
               border: `0.3cqw solid ${theme.innerBorder}`,
             }}
           />
@@ -294,11 +316,11 @@ export function CricketCard({
           />
 
           {/* ========================================================
-              CARD CONTENT LAYER
+              CARD CONTENT
              ======================================================== */}
           <div className="relative z-10 w-full h-full p-[4cqw] flex flex-col justify-between">
             
-            {/* TOP HEADER: BRAND CREST + OFFICIAL CODE */}
+            {/* TOP HEADER: BRAND CREST + EDITION */}
             <div className="flex items-center justify-between border-b border-white/10 pb-[1.2cqw] px-[1cqw]">
               <div className="flex items-center gap-[1.2cqw]">
                 <span className="text-[3.2cqw]">🏏</span>
@@ -328,7 +350,6 @@ export function CricketCard({
               
               {/* LEFT PILLAR: OVR + POSITION + NATION + LANGUAGE */}
               <div className="flex flex-col items-center w-[21cqw] pt-[1cqw] z-20">
-                {/* OVR Rating with Metallic 3D Gem Plate */}
                 <div className="relative flex flex-col items-center">
                   <span
                     className="font-card font-black leading-[0.84] tracking-tighter"
@@ -388,9 +409,9 @@ export function CricketCard({
                 </div>
               </div>
 
-              {/* RIGHT HERO PORTRAIT: Giant Cutout Avatar with Stadium Flare */}
+              {/* RIGHT HERO PORTRAIT: Cutout Avatar with Stadium Flare */}
               <div className="relative w-[36cqw] h-[46cqw] mr-[0.5cqw] flex items-center justify-center">
-                {/* Radiant Stadium Floodlight Aura */}
+                {/* Radiant Floodlight Aura */}
                 <div
                   className="absolute inset-0 rounded-full blur-2xl pointer-events-none"
                   style={{
@@ -442,7 +463,6 @@ export function CricketCard({
                   boxShadow: '0 4px 20px rgba(0,0,0,0.6)',
                 }}
               >
-                {/* Specular horizontal highlight */}
                 <div
                   className="absolute top-0 inset-x-0 h-[0.3cqw] opacity-75"
                   style={{
@@ -464,7 +484,7 @@ export function CricketCard({
                   {(user.name || user.login).toUpperCase()}
                 </h2>
 
-                {/* Sub-label: Archetype Title with Stars */}
+                {/* Archetype Title with Stars */}
                 <div className="flex items-center gap-[1.2cqw] mt-[0.5cqw]">
                   <span style={{ color: theme.textGold }} className="text-[2.6cqw]">
                     ◆
@@ -490,7 +510,7 @@ export function CricketCard({
                 borderColor: theme.innerBorder,
               }}
             >
-              {/* Center Vertical Divider with cricket seam knot */}
+              {/* Center Vertical Divider */}
               <div
                 className="absolute inset-y-[2cqw] left-1/2 -translate-x-1/2 w-[0.25cqw] rounded-full opacity-35"
                 style={{ backgroundColor: theme.textGold }}

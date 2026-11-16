@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchGitHubProfile } from '@/lib/github';
 import { Mascot } from '@/components/Mascot';
-import { CricketCard } from '@/components/CricketCard';
+import { PlayerCardDisplay } from '@/components/PlayerCardDisplay';
 import { StatsPanel } from '@/components/StatsPanel';
 import { CareerStats } from '@/components/CareerStats';
 import { ShareButtons } from '@/components/ShareButtons';
@@ -171,21 +171,9 @@ export default async function PlayerPage({ params }: Props) {
           <StatsPanel cardData={profile} />
         </div>
 
-        {/* CENTER COLUMN: THE MAIN CARD (col-span-5 or 6 on lg) */}
+        {/* CENTER COLUMN: THE MAIN CARD WITH SHAPE SELECTOR (col-span-6 on lg) */}
         <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center justify-center animate-walkout">
-          <div className="w-full max-w-[340px] sm:max-w-[380px] relative">
-            {/* The 3D Perspective Tilt Card */}
-            <CricketCard
-              cardData={profile}
-              enableTilt={true}
-              cardId="cricket-card"
-              className="drop-shadow-[0_25px_60px_rgba(0,0,0,0.8)]"
-            />
-          </div>
-
-          <p className="mt-4 text-[11px] font-mono-code text-[#656d76] uppercase tracking-wider text-center">
-            Hover or drag over the card to inspect in 3D
-          </p>
+          <PlayerCardDisplay cardData={profile} />
         </div>
 
         {/* RIGHT COLUMN: CAREER STATS & TOP REPOS (col-span-3 on lg) */}
