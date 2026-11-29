@@ -116,6 +116,3 @@ gitcric/
 
 ---
 
-## 📜 License
-
-MIT License. Built with passion for open-source and cricket!
