@@ -2,7 +2,6 @@
 
 > A cricket-themed GitHub profile rating web application inspired by [gitfut.com](https://gitfut.com). Enter any GitHub username, and get an authentic ICC/IPL style trading card rated out of 99, scored from real GitHub stats (commits, stars, contributions, repos, languages, streaks, and account tenure).
 
-![GitCric Preview](/public/cards/legend.svg)
 
 ---
 
@@ -117,6 +116,3 @@ gitcric/
 
 ---
 
-## 📜 License
-
-MIT License. Built with passion for open-source and cricket!
