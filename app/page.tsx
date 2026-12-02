@@ -1,13 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { Mascot } from '@/components/Mascot';
+import { GitCricLogo } from '@/components/GitCricLogo';
 import { SearchForm } from '@/components/SearchForm';
 import { CardFan } from '@/components/CardFan';
-import { LiveCounter } from '@/components/LiveCounter';
 import { StarButton } from '@/components/StarButton';
-import { Coffee, HelpCircle, X, ExternalLink, Sparkles } from '@/components/Icons';
+import { HelpCircle, X, Sparkles } from '@/components/Icons';
 
 export default function HomePage() {
   const [showHowItWorks, setShowHowItWorks] = useState(false);
@@ -16,12 +14,7 @@ export default function HomePage() {
     <main className="relative flex flex-col min-h-screen justify-between px-6 sm:px-12 lg:px-20 py-6 overflow-hidden">
       {/* TOP HEADER BAR */}
       <header className="w-full flex items-center justify-between z-20">
-        <div className="flex items-center gap-3">
-          <Mascot size={36} animate={false} />
-          <span className="font-display text-2xl tracking-wider text-white">
-            GIT<span className="text-[#39d353]">CRIC</span>
-          </span>
-        </div>
+        <GitCricLogo crestSize={44} />
 
         <div className="flex items-center gap-4">
           <button
@@ -31,27 +24,22 @@ export default function HomePage() {
             <HelpCircle className="w-3.5 h-3.5" />
             <span>how it works</span>
           </button>
-          <StarButton initialStars={1840} />
+          <StarButton />
         </div>
       </header>
 
       {/* HERO SECTION */}
-      <section className="flex-1 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 my-auto py-10 z-10">
+      <section className="flex-1 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-6 my-auto py-4 z-10">
         {/* LEFT COLUMN: HERO TEXT & SEARCH */}
-        <div className="flex flex-col items-start max-w-[560px] text-left">
-          {/* Mascot Header */}
-          <div className="mb-4">
-            <Mascot size={84} animate={true} />
-          </div>
-
+        <div className="flex flex-col items-start max-w-[520px] text-left">
           {/* Tournament Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161b22]/90 border border-white/10 mb-6 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#161b22]/90 border border-[#39d353]/35 mb-6 shadow-[0_0_20px_rgba(57,211,83,0.16)]">
             <span className="font-mono-code text-[11px] font-bold tracking-wider text-[#e6edf3]">
               GITHUB
             </span>
             <span className="text-[#39d353] font-bold text-xs">×</span>
             <span className="font-display text-sm tracking-wider text-[#39d353]">
-              ICC T20 WORLD CUP
+              CRICKET TRADING CARDS
             </span>
           </div>
 
@@ -64,74 +52,54 @@ export default function HomePage() {
           </h1>
 
           {/* Subheading */}
-          <p className="text-[#9198a1] text-base sm:text-lg leading-relaxed max-w-[420px] mb-8 font-normal">
-            Your GitHub stats, turned into a Cricket-style player card rated out of 99.
+          <p className="text-[#b1bac4] text-base sm:text-lg leading-relaxed max-w-[440px] mb-8 font-normal">
+            Your GitHub stats, scouted and crafted into an authentic Cricket Trading Card rated out of 99.
           </p>
 
           {/* Search Form */}
-          <SearchForm className="mb-8" />
+          <SearchForm className="mb-4" />
 
-          {/* Live Counter & Info */}
-          <div className="flex items-center gap-6 pt-2">
-            <LiveCounter />
-            <button
-              onClick={() => setShowHowItWorks(true)}
-              className="text-xs font-mono-code text-[#9198a1] hover:text-[#39d353] transition-colors underline underline-offset-4 cursor-pointer sm:hidden"
-            >
-              how it works
-            </button>
-          </div>
+          <button
+            onClick={() => setShowHowItWorks(true)}
+            className="text-xs font-mono-code text-[#9198a1] hover:text-[#39d353] transition-colors underline underline-offset-4 cursor-pointer sm:hidden mt-2"
+          >
+            how it works
+          </button>
         </div>
 
-        {/* RIGHT COLUMN: FANNED SHOWCASE CARDS */}
-        <div className="w-full lg:w-auto flex items-center justify-center">
+        {/* RIGHT COLUMN: VERTICAL 3D SHOWCASE CARDS */}
+        <div className="w-full lg:flex-1 flex items-center justify-center lg:mt-4">
           <CardFan />
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="w-full flex flex-col sm:flex-row items-center justify-between py-4 text-xs font-mono-code text-[#656d76] z-10 gap-2 border-t border-white/[0.04] mt-6">
-        <div>
-          Built by <span className="text-[#e6edf3] font-semibold">@GitCric</span> &amp; amazing open-source contributors
-        </div>
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => setShowHowItWorks(true)}
-            className="hover:text-[#39d353] transition-colors cursor-pointer"
-          >
-            Scoring Rules
-          </button>
-          <span>·</span>
-          <span className="text-[#39d353]">Live GitHub REST Engine</span>
+      {/* SLEEK GLASSMORPHIC FOOTER */}
+      <footer className="w-full flex items-center justify-center py-3 z-20 mt-4">
+        <div className="relative inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#0b1222]/80 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-[#39d353]/35 transition-all">
+          <span className="w-2 h-2 rounded-full bg-[#39d353] shadow-[0_0_8px_#39d353] animate-pulse" />
+          <p className="text-xs font-mono-code text-[#b1bac4] flex items-center flex-wrap justify-center gap-1.5">
+            <span>Designed and built with</span>
+            <span className="text-[#ff4d6d] inline-block animate-pulse text-sm leading-none" aria-label="heart">
+              ❤️
+            </span>
+            <span>by</span>
+            <a
+              href="https://github.com/sarthak-027"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] hover:bg-[#39d353]/15 border border-white/10 hover:border-[#39d353]/45 text-white hover:text-[#4ae168] font-semibold transition-all group"
+            >
+              <svg className="w-3.5 h-3.5 text-[#9198a1] group-hover:text-[#4ae168] transition-colors" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+              </svg>
+              <span>Sarthak Dherange</span>
+              <span className="text-[10px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
+                ↗
+              </span>
+            </a>
+          </p>
         </div>
       </footer>
-
-      {/* FLOATING ACTION BUTTONS (BOTTOM-RIGHT) */}
-      <div className="fixed bottom-6 right-6 flex flex-col sm:flex-row items-end sm:items-center gap-2.5 z-50">
-        {/* Buy Me A Coffee */}
-        <a
-          href="https://buymeacoffee.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#161b22]/95 hover:bg-[#21262d] border border-white/10 hover:border-[#ffd644]/40 text-xs font-mono-code text-[#e6edf3] shadow-xl backdrop-blur-md transition-all hover:scale-105 active:scale-95 group"
-        >
-          <Coffee className="w-3.5 h-3.5 text-[#ffd644] group-hover:rotate-12 transition-transform" />
-          <span className="hidden sm:inline">Buy me a coffee</span>
-        </a>
-
-        {/* Product Hunt Upvote */}
-        <a
-          href="https://www.producthunt.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#ff6154]/10 hover:bg-[#ff6154]/20 border border-[#ff6154]/30 hover:border-[#ff6154]/60 text-xs font-mono-code text-[#ff6154] font-semibold shadow-xl backdrop-blur-md transition-all hover:scale-105 active:scale-95"
-        >
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#ff6154] text-white text-[10px] font-bold leading-none">
-            P
-          </span>
-          <span className="hidden sm:inline">Upvote Product Hunt</span>
-        </a>
-      </div>
 
       {/* HOW IT WORKS MODAL */}
       {showHowItWorks && (

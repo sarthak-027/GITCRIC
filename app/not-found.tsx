@@ -45,16 +45,16 @@ export default function NotFound() {
 
       {/* 404 Badge */}
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ef4444]/15 border border-[#ef4444]/35 text-[#ef4444] font-mono-code text-xs font-bold mb-4">
-        <span>BOWLED OUT! · 404</span>
+        <span>THIRD UMPIRE DECISION · 404</span>
       </div>
 
       {/* Main Heading */}
       <h1 className="font-display text-5xl sm:text-6xl tracking-wider text-white uppercase mb-3">
-        MIDDLE STUMP UPROOTED<span className="text-[#ef4444]">!</span>
+        BOWLED OUT<span className="text-[#ef4444]">!</span> (404)
       </h1>
 
       <p className="font-mono-code text-sm text-[#9198a1] max-w-md leading-relaxed mb-8">
-        We couldn&apos;t find this player on the GitHub pitch. The profile might be private, misspelled, or has no public contributions yet.
+        The third umpire checked the replay: that player could not be found on GitHub.
       </p>
 
       {/* Action Buttons */}
@@ -67,7 +67,7 @@ export default function NotFound() {
             <line x1="19" y1="12" x2="5" y2="12" />
             <polyline points="12 19 5 12 12 5" />
           </svg>
-          <span>TRY ANOTHER USERNAME</span>
+          <span>DRAFT ANOTHER PLAYER</span>
         </Link>
       </div>
     </div>

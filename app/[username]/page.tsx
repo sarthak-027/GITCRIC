@@ -3,14 +3,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchGitHubProfile } from '@/lib/github';
-import { Mascot } from '@/components/Mascot';
+import { GitCricLogo } from '@/components/GitCricLogo';
 import { PlayerCardDisplay } from '@/components/PlayerCardDisplay';
-import { StatsPanel } from '@/components/StatsPanel';
 import { CareerStats } from '@/components/CareerStats';
 import { ShareButtons } from '@/components/ShareButtons';
 import { StarButton } from '@/components/StarButton';
+import { LegendConfetti } from '@/components/LegendConfetti';
 
-// Inline vector icons to avoid Next.js RSC vendor-chunk ENOENT issues
+// In-line icons
 function IconArrowLeft({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -20,20 +20,18 @@ function IconArrowLeft({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
-function IconExternalLink({ className = 'w-3.5 h-3.5' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
-
 function IconSparkles({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+    </svg>
+  );
+}
+
+function IconStar({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
     </svg>
   );
 }
@@ -55,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const name = profile.user.name || profile.user.login;
   const title = `${name} — ${profile.stats.ovr} ${profile.tier.toUpperCase()} · GitCric`;
-  const description = `${name} (${profile.positionLabel}) scouted on GitCric with a ${profile.stats.ovr}/99 rating. ${profile.scoutingReport}`;
+  const description = `${name} (${profile.positionLabel}) drafted on GitCric with a ${profile.stats.ovr}/99 rating.`;
 
   return {
     title,
@@ -63,14 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [
-        {
-          url: `/${profile.user.login}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: `${name} Cricket Card`,
-        },
-      ],
+      images: [{ url: `/${profile.user.login}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -89,139 +80,194 @@ export default async function PlayerPage({ params }: Props) {
     notFound();
   }
 
-  const { user, stats, tier, tierConfig, position, positionLabel, archetype, scoutingReport } = profile;
+  const { user, stats, tier, tierConfig, position, positionLabel, archetype, attributes } = profile;
 
   return (
-    <main className="relative flex flex-col min-h-screen px-4 sm:px-8 lg:px-16 py-6 pb-20 overflow-x-hidden">
-      {/* TOP NAVIGATION BAR */}
-      <header className="w-full flex items-center justify-between z-20 pb-6 border-b border-white/[0.06]">
-        {/* Back Link */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-display text-lg tracking-wider text-[#9198a1] hover:text-[#39d353] transition-colors cursor-pointer group"
-        >
-          <IconArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          <span>GET PICKED</span>
-        </Link>
+    <main className="relative flex flex-col justify-between min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden text-[#e6edf3] select-none">
+      <LegendConfetti active={tier === 'Legend'} />
 
-        {/* Center Mascot & Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <Mascot size={40} animate={false} />
-          <span className="font-display text-2xl tracking-wider text-white hidden sm:inline">
-            GIT<span className="text-[#39d353]">CRIC</span>
-          </span>
-        </Link>
+      {/* Stadium Ambient Floodlights */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[300px] bg-[#39d353]/10 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-[#d4af37]/10 blur-[130px] rounded-full pointer-events-none" />
 
-        {/* Actions */}
+      {/* TOP COMPACT BROADCAST HEADER BAR (54px) */}
+      <header className="h-14 flex items-center justify-between px-6 border-b border-white/[0.08] bg-[#0b0f19]/80 backdrop-blur-md z-20 shrink-0">
+        {/* Left: Back to Home + Logo */}
         <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="text-xs font-mono-code text-[#9198a1] hover:text-[#39d353] transition-colors hidden md:inline"
+            className="flex items-center gap-1.5 font-display text-sm tracking-wider text-[#9198a1] hover:text-[#39d353] transition-colors group"
           >
-            scout another
+            <IconArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>SCOUT ARENA</span>
           </Link>
-          <StarButton initialStars={1840} />
-        </div>
-      </header>
-
-      {/* HEADER SECTION (PLAYER BANNER) */}
-      <section className="relative w-full max-w-6xl mx-auto pt-8 pb-10 flex flex-col items-center text-center z-10">
-        {/* Spotlight radial gradient above card */}
-        <div
-          className="absolute -top-12 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full blur-[120px] pointer-events-none opacity-40"
-          style={{ background: tierConfig.glowColor }}
-        />
-
-        {/* Badges row: OVR Rating box + Position badge + Archetype */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
-          {/* OVR Box */}
-          <div
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl border backdrop-blur-md shadow-md"
-            style={{
-              backgroundColor: tierConfig.badgeBg,
-              borderColor: tierConfig.frameColor,
-            }}
-          >
-            <span
-              className="font-card font-extrabold text-2xl leading-none"
-              style={{ color: tierConfig.frameColor }}
-            >
-              {stats.ovr}
-            </span>
-            <span className="font-display text-sm uppercase tracking-wider text-white">
-              {tier}
-            </span>
-          </div>
-
-          {/* Position Badge */}
-          <div className="px-3 py-1.5 rounded-xl bg-[#39d353]/15 border border-[#39d353]/40 text-[#39d353] font-display text-sm tracking-wider uppercase">
-            {position} · {positionLabel}
-          </div>
-
-          {/* Archetype Badge */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-mono-code text-[#e6edf3]">
-            <IconSparkles className="w-3.5 h-3.5 text-[#e3b341]" />
-            <span>{archetype.name}</span>
-          </div>
+          <div className="h-4 w-px bg-white/10 hidden sm:block" />
+          <GitCricLogo crestSize={32} className="hidden sm:inline-flex" />
         </div>
 
-        {/* Giant Shimmer Player Name */}
-        <h1
-          className="font-display font-extrabold uppercase tracking-tight text-white animate-shimmer select-none"
-          style={{ fontSize: 'clamp(40px, 6vw, 76px)', lineHeight: 1 }}
-        >
-          {user.name || user.login}
-        </h1>
-
-        {/* GitHub handle link */}
+        {/* Center: GitHub Profile Link */}
         <a
           href={user.html_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 mt-2 text-sm font-mono-code text-[#8b949e] hover:text-[#58a6ff] transition-colors"
+          className="hidden md:flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#39d353]/40 text-xs font-mono-code transition-all group"
         >
-          <span>@{user.login}</span>
-          <IconExternalLink className="w-3.5 h-3.5" />
+          <svg className="w-3.5 h-3.5 text-[#e6edf3] group-hover:text-[#39d353] transition-colors" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+          </svg>
+          <span className="text-white font-medium group-hover:text-[#39d353] transition-colors">
+            github.com/{user.login}
+          </span>
+          <span className="text-white/30">|</span>
+          <span className="text-[#fde047] font-bold">[{position} · {stats.ovr} OVR]</span>
+          <span className="text-[#9198a1] group-hover:text-white transition-colors">↗</span>
         </a>
 
-        {/* Scouting Report One-Liner */}
-        <p className="mt-3 text-sm sm:text-base text-[#9198a1] max-w-xl font-normal leading-relaxed italic">
-          &ldquo;{scoutingReport}&rdquo;
-        </p>
-      </section>
+        {/* Right: Star Button + Quick Scout Link */}
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="px-3 py-1 rounded-lg bg-[#39d353]/15 hover:bg-[#39d353]/25 border border-[#39d353]/30 text-[#39d353] text-xs font-mono-code transition-all"
+          >
+            + Scout New
+          </Link>
+          <StarButton />
+        </div>
+      </header>
 
-      {/* 3-COLUMN CONTENT GRID */}
-      <section className="relative w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start z-10">
-        
-        {/* LEFT COLUMN: ATTRIBUTES & PLAYSTYLES (col-span-3 on lg) */}
-        <div className="lg:col-span-3 order-2 lg:order-1 flex flex-col gap-6">
-          <StatsPanel cardData={profile} />
+      {/* MAIN SINGLE-SCREEN ARENA GRID (NO SCROLL) */}
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 px-6 py-2 items-center z-10 min-h-0">
+
+        {/* ================= LEFT COLUMN: SCOUT PROFILE & CRICKET BIO (3 cols) ================= */}
+        <div className="lg:col-span-3 flex flex-col gap-3 justify-center h-full max-h-[82vh]">
+
+          {/* OFFICIAL TIER & SCOUT VERDICT CARD */}
+          <div
+            className="p-3.5 rounded-2xl bg-gradient-to-br from-[#161b22]/90 to-[#0d1117]/90 border relative overflow-hidden"
+            style={{
+              borderColor: `${tierConfig.frameColor}55`,
+              boxShadow: `0 4px 24px ${tierConfig.glowColor}25`,
+            }}
+          >
+            <div
+              className="absolute top-0 right-0 px-2.5 py-0.5 border-b border-l font-mono-code text-[10px] font-bold uppercase rounded-bl-lg"
+              style={{
+                backgroundColor: `${tierConfig.frameColor}22`,
+                borderColor: `${tierConfig.frameColor}55`,
+                color: tierConfig.frameColor,
+              }}
+            >
+              {tier.toUpperCase()} EDITION
+            </div>
+            <div className="text-[11px] font-mono-code text-[#9198a1] tracking-wider uppercase">
+              PLAYER CLASSIFICATION
+            </div>
+            <div className="flex items-baseline gap-2 mt-0.5">
+              <span className="font-display text-3xl font-extrabold tracking-tight text-white">
+                {stats.ovr} <span className="text-base text-white/45 font-normal">OVR</span>
+              </span>
+              <span
+                className="text-xs font-mono-code font-bold uppercase"
+                style={{ color: tierConfig.frameColor }}
+              >
+                · {positionLabel}
+              </span>
+            </div>
+            <p className="text-[11px] text-[#b1bac4] line-clamp-2 mt-1 leading-snug">
+              {archetype.description}
+            </p>
+          </div>
+
+          {/* CRICKET BIOMETRICS HUD */}
+          <div className="p-3.5 rounded-2xl bg-[#0d1117]/85 border border-white/10 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+              <span className="font-display text-xs text-[#9198a1] tracking-wider uppercase">ARCHETYPE</span>
+              <span className="font-mono-code text-xs font-bold text-[#e6edf3] flex items-center gap-1">
+                <IconSparkles className="w-3 h-3 text-[#39d353]" />
+                {archetype.name}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#9198a1]">Batting Hand</span>
+              <span className="font-mono-code font-semibold text-white">{attributes.battingHand}</span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#9198a1]">Bowling Style</span>
+              <span className="font-mono-code font-semibold text-[#39d353]">{attributes.bowlingStyle}</span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#9198a1]">Temperament</span>
+              <span className="font-mono-code font-semibold text-[#fde047]">{attributes.temperament.split(' ')[0]}</span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs pt-1 border-t border-white/[0.06]">
+              <span className="text-[#9198a1]">Current Form</span>
+              <div className="flex items-center gap-1 text-[#eab308]">
+                {[...Array(5)].map((_, i) => (
+                  <IconStar
+                    key={i}
+                    className={`w-3 h-3 ${i < attributes.form ? 'text-[#eab308]' : 'text-white/20'}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* PLAYSTYLES PILL CHIPS */}
+          <div className="p-3 rounded-2xl bg-[#0d1117]/70 border border-white/10 flex flex-col gap-2">
+            <span className="text-[10px] font-mono-code tracking-wider text-[#9198a1] uppercase">SPECIALIST PLAYSTYLES</span>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-mono-code text-[#e6edf3]">
+                🏏 {positionLabel}
+              </span>
+              {stats.bat >= 80 && (
+                <span className="px-2.5 py-1 rounded-lg bg-[#39d353]/15 border border-[#39d353]/30 text-xs font-mono-code text-[#39d353]">
+                  ⚡ Boundary Hitter
+                </span>
+              )}
+              {stats.exp >= 85 && (
+                <span className="px-2.5 py-1 rounded-lg bg-[#eab308]/15 border border-[#eab308]/30 text-xs font-mono-code text-[#eab308]">
+                  🛡️ The Wall (Veteran)
+                </span>
+              )}
+              {stats.fit >= 80 && (
+                <span className="px-2.5 py-1 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-xs font-mono-code text-[#38bdf8]">
+                  🏃 Ironman Stamina
+                </span>
+              )}
+            </div>
+          </div>
+
         </div>
 
-        {/* CENTER COLUMN: THE MAIN CARD WITH SHAPE SELECTOR (col-span-6 on lg) */}
-        <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center justify-center animate-walkout">
-          <PlayerCardDisplay cardData={profile} />
+        {/* ================= CENTER COLUMN: THE HERO CARD & QUICK ACTIONS (6 cols) ================= */}
+        <div className="lg:col-span-6 flex flex-col items-center justify-center h-full max-h-[84vh] gap-3">
+          {/* Spotlight background glow */}
+          <div
+            className="absolute w-[440px] h-[440px] rounded-full blur-[140px] pointer-events-none opacity-35"
+            style={{ background: tierConfig.glowColor }}
+          />
+
+          {/* The High-Resolution 3D Tilt Card */}
+          <div className="w-full max-w-[310px] sm:max-w-[340px] z-10 transition-transform duration-200">
+            <PlayerCardDisplay cardData={profile} />
+          </div>
+
+          {/* Compact Quick Actions Dock */}
+          <div className="z-10 w-full max-w-[420px]">
+            <ShareButtons cardData={profile} cardElementId="cricket-card" />
+          </div>
         </div>
 
-        {/* RIGHT COLUMN: CAREER STATS & TOP REPOS (col-span-3 on lg) */}
-        <div className="lg:col-span-3 order-3 flex flex-col gap-6">
+        {/* ================= RIGHT COLUMN: SCOUTING METRICS CAREER SCOREBOARD (3 cols) ================= */}
+        <div className="lg:col-span-3 flex flex-col justify-center h-full lg:max-h-[84vh]">
           <CareerStats cardData={profile} />
         </div>
 
-      </section>
-
-      {/* BOTTOM SHARE & DOWNLOAD SECTION */}
-      <section className="w-full max-w-4xl mx-auto mt-14 pt-8 border-t border-white/[0.08] flex flex-col items-center gap-6 z-10">
-        <ShareButtons cardData={profile} cardElementId="cricket-card" />
-
-        <div className="flex items-center gap-4 text-xs font-mono-code text-[#656d76]">
-          <Link href="/" className="hover:text-[#39d353] transition-colors underline underline-offset-4">
-            ← Scout Another Profile
-          </Link>
-          <span>·</span>
-          <span>Ratings calculated from live GitHub data</span>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

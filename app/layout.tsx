@@ -70,7 +70,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Oswald:wght@500;600;700&family=Russo+One&family=Saira+Condensed:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
         <script
@@ -78,48 +78,77 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="relative bg-[#02001e] text-[#e6edf3] min-h-screen antialiased selection:bg-[#39d353]/30 selection:text-white">
-        {/* Background glow layers */}
+      <body
+        className="relative text-[#e6edf3] min-h-screen antialiased selection:bg-[#39d353]/30 selection:text-white"
+        style={{
+          background: 'linear-gradient(165deg, #070d24 0%, #07162c 48%, #04191e 100%)',
+        }}
+      >
+        {/* Night-Match Cricket Stadium & Cyber Arena Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-          {/* Top center green glow */}
+          {/* Top-Left Stadium Floodlight Beam (Cool Cyan-White) */}
           <div
-            className="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] rounded-full blur-[140px] opacity-70"
-            style={{ background: 'radial-gradient(circle, rgba(57,211,83,0.18) 0%, rgba(57,211,83,0) 70%)' }}
+            className="absolute -top-[25%] -left-[10%] w-[900px] h-[760px] rounded-full blur-[130px] opacity-85"
+            style={{
+              background:
+                'radial-gradient(ellipse at 30% 25%, rgba(56,189,248,0.22) 0%, rgba(57,211,83,0.10) 42%, transparent 72%)',
+            }}
           />
 
-          {/* Left subtle green glow */}
+          {/* Top-Center Emerald Arena Spotlight */}
           <div
-            className="absolute top-[25%] -left-[10%] w-[600px] h-[600px] rounded-full blur-[160px] opacity-50"
-            style={{ background: 'radial-gradient(circle, rgba(38,166,65,0.14) 0%, transparent 70%)' }}
+            className="absolute -top-[12%] left-1/2 -translate-x-1/2 w-[1050px] h-[620px] rounded-full blur-[140px] opacity-90"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(57,211,83,0.22) 0%, rgba(38,166,65,0.08) 45%, transparent 72%)',
+            }}
           />
 
-          {/* Right subtle gold glow */}
+          {/* Right-Side Golden Trophy / Card Showcase Halo */}
           <div
-            className="absolute top-[20%] -right-[10%] w-[650px] h-[650px] rounded-full blur-[170px] opacity-45"
-            style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%)' }}
+            className="absolute top-[15%] right-[2%] w-[740px] h-[740px] rounded-full blur-[150px] opacity-85"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(250,204,21,0.17) 0%, rgba(56,189,248,0.12) 45%, transparent 72%)',
+            }}
           />
 
-          {/* Noise texture */}
-          <div className="absolute inset-0 noise-overlay opacity-40 mix-blend-overlay" />
+          {/* Subtle Diagonal Floodlight Rays */}
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{
+              background:
+                'conic-gradient(from 155deg at 15% 0%, transparent 0deg, rgba(56,189,248,0.14) 18deg, transparent 36deg), conic-gradient(from 200deg at 85% 0%, transparent 0deg, rgba(250,204,21,0.12) 16deg, transparent 34deg)',
+            }}
+          />
 
-          {/* Bottom Contribution Grid Simulation with Mask */}
-          <div className="absolute bottom-0 left-0 right-0 h-44 overflow-hidden pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,rgba(0,0,0,0.85))]">
-            <div className="flex flex-wrap gap-1.5 justify-center items-center opacity-30 transform scale-110">
+          {/* Subtle Stadium Texture & Fine Grid */}
+          <div className="absolute inset-0 stadium-arena-grid opacity-35" />
+          <div className="absolute inset-0 noise-overlay opacity-35 mix-blend-overlay" />
+
+          {/* Bottom Perspective Pitch Turf Grid + 22-Yard Crease Lines + GitHub Contribution Cells */}
+          <div className="absolute bottom-0 left-0 right-0 h-52 overflow-hidden pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,rgba(0,0,0,0.92))]">
+            {/* Perspective cyber pitch floor */}
+            <div className="absolute inset-0 stadium-perspective-floor opacity-45" />
+            {/* 22-yard Crease Lines */}
+            <div className="absolute inset-x-0 bottom-8 h-px bg-[#39d353]/25" />
+            <div className="absolute inset-x-[18%] bottom-16 h-px bg-[#38bdf8]/20" />
+            <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-52 h-32 border-x border-[#39d353]/20 bg-[#39d353]/[0.04]" />
+            <div className="flex flex-wrap gap-1.5 justify-center items-center opacity-35 transform scale-110 pt-8">
               {Array.from({ length: 420 }).map((_, i) => {
                 const isGreen = i % 5 === 0 || i % 11 === 0 || i % 7 === 0;
                 const isDeep = i % 3 === 0;
                 return (
                   <div
                     key={i}
-                    className={`w-3.5 h-3.5 rounded-[2px] transition-all duration-700 ${
-                      isGreen
-                        ? isDeep
-                          ? 'bg-[#39d353] shadow-[0_0_8px_rgba(57,211,83,0.5)] animate-grid-cell'
-                          : 'bg-[#26a641]'
-                        : i % 2 === 0
+                    className={`w-3.5 h-3.5 rounded-[2px] transition-all duration-700 ${isGreen
+                      ? isDeep
+                        ? 'bg-[#39d353] shadow-[0_0_8px_rgba(57,211,83,0.5)] animate-grid-cell'
+                        : 'bg-[#26a641]'
+                      : i % 2 === 0
                         ? 'bg-[#161b22]'
                         : 'bg-[#0e1217]'
-                    }`}
+                      }`}
                     style={{
                       animationDelay: `${(i % 17) * 0.2}s`,
                     }}

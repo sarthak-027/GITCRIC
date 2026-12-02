@@ -34,7 +34,7 @@ export function ShareButtons({
 
   const handleTwitterShare = () => {
     const text = encodeURIComponent(
-      `I just got scouted on GitCric! 🏏 My GitHub rating is ${stats.ovr}/99.\n\nGet your card → `
+      `🏏 My official GitCric Player Card is live! Rated ${stats.ovr}/99 [${cardData.position} · ${cardData.tier.toUpperCase()}] — ${cardData.archetype.name}.\n\nScout your GitHub card → `
     );
     const url = encodeURIComponent(currentUrl);
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');

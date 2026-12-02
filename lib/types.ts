@@ -7,7 +7,7 @@ export interface CardStats {
   bwl: number; // Bowling (contributions, PRs, multi-lang)
   fld: number; // Fielding (gists, followers, community)
   fit: number; // Fitness (consistency, stamina)
-  spd: number; // Speed (velocity, release pace)
+  spd: number; // Speed (release cadence & strike rate)
   exp: number; // Experience (tenure, seniority)
   ovr: number; // Overall rating out of 99
 }
@@ -61,6 +61,50 @@ export interface GitHubRepo {
   open_issues_count: number;
   language: string | null;
   updated_at: string;
+  pushed_at?: string;
+}
+
+export interface Playstyle {
+  icon: string;
+  name: string;
+  desc: string;
+  rarity?: 'gold' | 'silver' | 'bronze';
+}
+
+export interface CricketAttributes {
+  battingHand: 'Right-Hand Bat' | 'Left-Hand Bat';
+  bowlingStyle: string;
+  temperament: 'Aggressive (T20 Spec)' | 'Balanced (ODI Spec)' | 'Patient (Test Spec)';
+  form: number; // 1 to 5 stars
+}
+
+export interface CareerScorecardStats {
+  matches: number; // Public Repos
+  innings: number; // Years on GitHub
+  runs: number; // Total Lifetime Contributions / Stars
+  centuries: number; // 100★ Repositories
+  halfCenturies: number; // 50★ Repositories
+  highestScore: number; // Most Stars on Single Project
+  strikeRate: string; // Commits/Week Velocity
+  economy: string; // PRs vs Issue Closure Ratio
+  catches: number; // Forks & Gists
+}
+
+export interface ScoutingMetric {
+  key:
+    | 'commits'
+    | 'stars'
+    | 'topRepo'
+    | 'pullRequests'
+    | 'followers'
+    | 'languages'
+    | 'issues'
+    | 'codeReviews'
+    | 'contributions';
+  label: string;
+  rawValue: number;
+  displayValue: string;
+  score: number; // 0 to 99
 }
 
 export interface ProfileCardData {
@@ -75,30 +119,8 @@ export interface ProfileCardData {
   topLanguage: string;
   countryCode: string; // ISO 2-letter flag or default
   playstyles: Playstyle[];
-  attributes: {
-    skillMoves: number; // 1-5 stars
-    weakFoot: number; // 1-5 stars
-    workRate: { attack: 'Low' | 'Med' | 'High'; defense: 'Low' | 'Med' | 'High' };
-    style: string;
-  };
-  careerStats: {
-    matches: number; // Public repos
-    innings: number; // Years active
-    runs: number; // Total stars or estimated contributions
-    centuries: number; // Repos with 100+ stars
-    highestScore: number; // Max stars on a single repo
-    battingAvg: string; // Stars per repo
-    strikeRate: string; // Commits/activity velocity
-    wickets: number; // Forks or PR equivalent
-    economy: string; // Ratio
-    catches: number; // Total forks across repos
-  };
+  attributes: CricketAttributes;
+  careerStats: CareerScorecardStats;
+  scoutingMetrics: ScoutingMetric[];
   topRepos: GitHubRepo[];
-}
-
-export interface Playstyle {
-  icon: string;
-  name: string;
-  desc: string;
-  rarity?: 'gold' | 'silver' | 'bronze';
 }
